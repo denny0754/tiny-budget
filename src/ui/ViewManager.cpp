@@ -79,8 +79,8 @@ void ViewManager::Render()
 	ApplyCustomTheme();
 
 	ImGui::Render();
-	int displayWidth;
-	int displayHeight;
+	int displayWidth{ 0 };
+	int displayHeight{ 0 };
 	glfwGetFramebufferSize(m_nativeWindow, &display_w, &display_h);
 	glViewport(0, 0, displayWidth, displayHeight);
 	glClearColor(clearColor.x * clearColor.w, clearColor.y * clearColor.w, clearColor.z * clearColor.w, clearColor.w);

@@ -20,6 +20,8 @@ add_library(tb-core-lib STATIC
 
 	"core/db/repo/AuthRepository.cpp"
 
+	"events/Dispatcher.cpp"
+
 )
 
 target_include_directories(tb-core-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")

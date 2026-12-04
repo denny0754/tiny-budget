@@ -13,6 +13,8 @@ Application::Application()
 	m_usrStore = tb::ui::UserStore(m_dbWorker);
 
 	m_viewManager = tb::ui::ViewManager(m_sysStore, m_usrStore);
+	//TODO: create ViewManager with
+	// m_viewManager = tb::ui::ViewManager(m_sysStore, m_usrStore, m_eventDispatcher);
 
 }
 
