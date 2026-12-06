@@ -10,10 +10,10 @@ namespace tb::ui
 class SystemStore : public tb::ui::GenericStore
 {
 public:
-	explicit SystemStore(const tb::db::DatabaseWorker& db_worker);
+	explicit SystemStore(tb::db::DatabaseWorker& db_worker);
 
 private:
-	tb::db::DatabaseWorker m_dbWorker;
+	tb::db::DatabaseWorker& m_dbWorker;
 }; // cl SystemStore
 
 } // ns tb::ui

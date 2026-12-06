@@ -5,6 +5,7 @@
 #include "ui/stores/SystemStore.hpp"
 #include "ui/stores/UserStore.hpp"
 #include "ui/ViewManager.hpp"
+#include "events/Dispatcher.hpp"
 
 #include <memory>
 
@@ -21,12 +22,14 @@ public:
 	~Application();
 
 private:
-	tb::ui::SystemStore m_sysStore;
-	tb::ui::UserStore m_usrStore;
+	std::unique_ptr<tb::ui::SystemStore> m_sysStore;
+	std::unique_ptr<tb::ui::UserStore> m_usrStore;
 
-	tb::db::DatabaseWorker m_dbWorker;
+	std::unique_ptr<tb::db::DatabaseWorker> m_dbWorker;
 
-	tb::ui::ViewManager m_viewManager;
+	std::unique_ptr<tb::ui::ViewManager> m_viewManager;
+
+	std::unique_ptr<tb::events::Dispatcher> m_eventDispatcher;
 
 }; // cl Application
 

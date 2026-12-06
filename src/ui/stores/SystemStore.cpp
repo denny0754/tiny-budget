@@ -4,9 +4,9 @@
 namespace tb::ui
 {
 
-SystemStore::SystemStore(const tb::db::DatabaseWorker& db_worker)
+SystemStore::SystemStore(tb::db::DatabaseWorker& db_worker)
+	:m_dbWorker(db_worker)
 {
-	m_dbWorker = db_worker;
 	RegisterSubStore<tb::ui::AuthStore>(m_dbWorker);
 }
 

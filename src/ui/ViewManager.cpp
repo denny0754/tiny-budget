@@ -9,8 +9,13 @@ namespace tb::ui
 
 ViewManager::ViewManager(
 	const tb::ui::SystemStore& sys_store, const tb::ui::UserStore& usr_store,
-	const tb::ui::ViewContext& view_context = { 1280, 720, "Tiny-Budget" }
+	tb::events::Dispatcher& dispatcher,
+	const tb::ui::ViewContext& view_context
 )
+	: m_systemStore(sys_store)
+	, m_userStore(usr_store)
+	, m_eventDispatcher(dispatcher)
+	, m_shouldClose(false)
 {
 	if (!glfwInit())
 	{
@@ -22,8 +27,8 @@ ViewManager::ViewManager(
 
 	float mainScale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
 	m_nativeWindow = glfwCreateWindow(
-		(int)(view_context.width * mainScale),
-		(int)(view_context.height * mainScale),
+		(int)(static_cast<float>(view_context.width) * mainScale),
+		(int)(static_cast<float>(view_context.height) * mainScale),
 		view_context.title.c_str(),
 		nullptr,
 		nullptr
@@ -31,31 +36,46 @@ ViewManager::ViewManager(
 
 	if (m_nativeWindow == nullptr)
 	{
-		//TODO: Implement logging and error management
+		//TODO: Implement logging
+		// We do not allow the UI to start
+		m_shouldClose = true;
 	}
+	else
+	{
+		glfwMakeContextCurrent(m_nativeWindow);
+		glfwSwapInterval(1);
 
-	glfwMakeContextCurrent(m_nativeWindow);
-	glfwSwapInterval(1);
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGuiIO& io = ImGui::GetIO();
+		// Enable Keyboard Controls
+		io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
-	IMGUI_CHECKVERSION();
-	ImGui::CreateContext();
-	ImGuiIO& io = ImGui::GetIO();
-	io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;     // Enable Keyboard Controls
+		ImGui::StyleColorsDark();
+		ImGuiStyle& style = ImGui::GetStyle();
+		style.ScaleAllSizes(mainScale);
+		style.FontScaleDpi = mainScale;
 
-	ImGui::StyleColorsDark();
-	ImGuiStyle& style = ImGui::GetStyle();
-	style.ScaleAllSizes(mainScale);
-	style.FontScaleDpi = mainScale;
+		ImGui_ImplGlfw_InitForOpenGL(m_nativeWindow, true);
+		ImGui_ImplOpenGL3_Init(nullptr);
 
-	ImGui_ImplGlfw_InitForOpenGL(m_nativeWindow, true);
-	ImGui_ImplOpenGL3_Init(nullptr);
+		glfwSetWindowUserPointer(m_nativeWindow, this);
 
-	glfwSetWindowUserPointer(m_nativeWindow, this);
+		glfwSetWindowCloseCallback(m_nativeWindow, [](GLFWwindow* window) {
+			ViewManager* manager = static_cast<tb::ui::ViewManager*>(glfwGetWindowUserPointer(window));
+			manager->Close();
+		});
+	}
 }
 
 bool ViewManager::ShouldClose()
 {
+	return m_shouldClose;
+}
 
+void ViewManager::Close()
+{
+	m_shouldClose = true;
 }
 
 void ViewManager::PollEvents()
@@ -76,12 +96,10 @@ void ViewManager::Render()
 	ImGui_ImplGlfw_NewFrame();
 	ImGui::NewFrame();
 
-	ApplyCustomTheme();
-
 	ImGui::Render();
 	int displayWidth{ 0 };
 	int displayHeight{ 0 };
-	glfwGetFramebufferSize(m_nativeWindow, &display_w, &display_h);
+	glfwGetFramebufferSize(m_nativeWindow, &displayWidth, &displayHeight);
 	glViewport(0, 0, displayWidth, displayHeight);
 	glClearColor(clearColor.x * clearColor.w, clearColor.y * clearColor.w, clearColor.z * clearColor.w, clearColor.w);
 	glClear(GL_COLOR_BUFFER_BIT);

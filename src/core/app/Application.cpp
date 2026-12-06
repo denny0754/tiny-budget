@@ -5,31 +5,38 @@ namespace tb::core
 
 Application::Application()
 {
-	m_dbWorker = tb::db::DatabaseWorker();
-	m_dbWorker.InitializeSecuritySession("./data/security.db");
-	m_dbWorker.Start();
+	m_eventDispatcher = std::make_unique<tb::events::Dispatcher>();
 
-	m_sysStore = tb::ui::SystemStore(m_dbWorker);
-	m_usrStore = tb::ui::UserStore(m_dbWorker);
+	m_dbWorker = std::make_unique<tb::db::DatabaseWorker>();
+	m_dbWorker->InitializeSecuritySession("./data/security.db", "");
+	m_dbWorker->Start();
 
-	m_viewManager = tb::ui::ViewManager(m_sysStore, m_usrStore);
-	//TODO: create ViewManager with
-	// m_viewManager = tb::ui::ViewManager(m_sysStore, m_usrStore, m_eventDispatcher);
+	m_sysStore = std::make_unique<tb::ui::SystemStore>(*m_dbWorker);
+	m_usrStore = std::make_unique<tb::ui::UserStore>(*m_dbWorker);
 
+	m_viewManager = std::make_unique<tb::ui::ViewManager>(*m_sysStore, *m_usrStore, *m_eventDispatcher);
 }
 
 void Application::Run()
 {
-	while (!m_viewManager.ShouldClose())
+	while (!m_viewManager->ShouldClose())
 	{
-		m_viewManager.PollEvents();
+		m_viewManager->PollEvents();
 
-		m_sysStore.Poll();
-		m_usrStore.Poll();
+		m_sysStore->Poll();
+		m_usrStore->Poll();
 
-		m_viewManager.Update();
-		m_viewManager.Render();
+		m_eventDispatcher->Dispatch();
+
+		m_viewManager->Update();
+		m_viewManager->Render();
+
 	}
+}
+
+Application::~Application()
+{
+	m_dbWorker->Stop();
 }
 
 } // ns tb::core

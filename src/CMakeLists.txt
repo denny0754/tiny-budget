@@ -20,8 +20,15 @@ add_library(tb-core-lib STATIC
 
 	"core/db/repo/AuthRepository.cpp"
 
+	"ui/stores/SystemStore.cpp"
+	"ui/stores/UserStore.cpp"
+	"ui/stores/AuthStore.cpp"
+
 	"events/Dispatcher.cpp"
 
+	"core/app/Application.cpp"
+
+	"ui/ViewManager.cpp"
 )
 
 target_include_directories(tb-core-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")

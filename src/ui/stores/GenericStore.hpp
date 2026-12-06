@@ -5,6 +5,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <stdexcept>
 #include <type_traits>
 #include <typeindex>
 #include <unordered_map>
@@ -27,11 +28,6 @@ public:
 	 */
 	virtual ~GenericStore() = default;
 
-	GenericStore(const GenericStore&) = delete;
-	GenericStore& operator=(const GenericStore&) = delete;
-	GenericStore(GenericStore&&) = delete;
-	GenericStore& operator=(GenericStore&&) = delete;
-
 	/**
 	 * @brief Dequeues and executes all pending tasks across sub-stores and this store on the calling thread.
 	 */
@@ -48,7 +44,7 @@ public:
 			pendingTasks.swap(m_tasks);
 		}
 
-		for (const auto& task : pendingTasks)
+		for (auto& task : pendingTasks)
 		{
 			if (task)
 			{
@@ -71,35 +67,11 @@ public:
 	}
 
 	/**
-	 * @brief Retrieves a non-owning pointer to a registered sub-store of the requested type.
+	 * @brief Retrieves a reference to a registered sub-store of the requested type.
 	 * @tparam SubStore Derived GenericStore type to look up.
-	 * @return Weak pointer to the sub-store instance, or expired weak pointer if not registered.
+	 * @return Reference to the registered sub-store instance.
+	 * @throws std::logic_error If the requested sub-store type has not been registered.
 	 */
-	template<class SubStore>
-	[[nodiscard]] std::weak_ptr<SubStore> GetSubStore() const
-	{
-		static_assert(
-			std::is_base_of_v<GenericStore, SubStore> &&
-			!std::is_same_v<GenericStore, std::remove_cv_t<SubStore>>,
-			"SubStore needs to derive from tb::ui::GenericStore!"
-			);
-
-		const auto typeIndex = std::type_index(typeid(SubStore));
-		if (const auto it = m_subStores.find(typeIndex); it != m_subStores.end())
-		{
-			return std::static_pointer_cast<SubStore>(it->second);
-		}
-
-		return {};
-	}
-
-protected:
-	/**
-		 * @brief Retrieves a reference to a registered sub-store of the requested type.
-		 * @tparam SubStore Derived GenericStore type to look up.
-		 * @return Reference to the registered sub-store instance.
-		 * @throws std::logic_error If the requested sub-store type has not been registered.
-		 */
 	template<class SubStore>
 	[[nodiscard]] SubStore& GetSubStore()
 	{
@@ -131,6 +103,33 @@ protected:
 	[[nodiscard]] const SubStore& GetSubStore() const
 	{
 		return const_cast<GenericStore*>(this)->GetSubStore<SubStore>();
+	}
+
+protected:
+	/**
+	 * @brief Constructs and registers a sub-store instance, forwarding constructor arguments.
+	 * @tparam SubStore Derived GenericStore type to instantiate.
+	 * @tparam Args Constructor argument types for SubStore.
+	 * @param args Arguments forwarded to SubStore's constructor.
+	 * @return Reference to the newly registered sub-store instance.
+	 */
+	template<class SubStore, class... Args>
+	SubStore& RegisterSubStore(Args&&... args)
+	{
+		static_assert(
+			std::is_base_of_v<GenericStore, SubStore> &&
+			!std::is_same_v<GenericStore, std::remove_cv_t<SubStore>>,
+			"SubStore needs to derive from tb::ui::GenericStore!"
+			);
+
+		const auto typeIndex = std::type_index(typeid(SubStore));
+		assert(!m_subStores.contains(typeIndex) && "SubStore is already registered!");
+
+		auto instance = std::make_shared<SubStore>(std::forward<Args>(args)...);
+		auto& subStoreRef = *instance;
+		m_subStores[typeIndex] = std::move(instance);
+
+		return subStoreRef;
 	}
 
 	/**

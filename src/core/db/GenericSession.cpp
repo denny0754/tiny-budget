@@ -47,7 +47,7 @@ void GenericSession::Open(
 	}
 }
 
-const std::shared_ptr<Wt::Dbo::Session>& GenericSession::Session() noexcept
+const std::shared_ptr<Wt::Dbo::Session>& GenericSession::Session() const noexcept
 {
 	return m_session;
 }

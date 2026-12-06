@@ -39,7 +39,7 @@ public:
 	 * @brief Returns a Wt::Dbo::Session pointer to operate on the Database.
 	 * @return Wt::Dbo::Session pointer.
 	 */
-	[[nodiscard]] const std::shared_ptr<Wt::Dbo::Session>& Session() noexcept;
+	[[nodiscard]] const std::shared_ptr<Wt::Dbo::Session>& Session() const noexcept;
 
 protected:
 	/**
