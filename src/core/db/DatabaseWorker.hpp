@@ -9,6 +9,7 @@
 #include <mutex>
 #include <thread>
 #include <variant>
+#include <condition_variable>
 
 namespace tb::db
 {
@@ -56,6 +57,8 @@ private:
 	std::vector<InternalTaskData> m_execTasks;
 
 	std::mutex m_mutex;
+
+	std::condition_variable_any m_conditionalWait;
 
 }; // cl DatabaseWorker
 

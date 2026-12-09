@@ -1,4 +1,5 @@
 #include "ui/ViewManager.hpp"
+#include "utils/Logger.hpp"
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -8,18 +9,25 @@ namespace tb::ui
 {
 
 ViewManager::ViewManager(
-	const tb::ui::SystemStore& sys_store, const tb::ui::UserStore& usr_store,
+	tb::ui::SystemStore& sys_store, tb::ui::UserStore& usr_store,
 	tb::events::Dispatcher& dispatcher,
-	const tb::ui::ViewContext& view_context
+	tb::utils::i18n& i18n,
+	const tb::ui::WindowContext& window_context
 )
-	: m_systemStore(sys_store)
+	: m_i18n(i18n)
+	, m_systemStore(sys_store)
 	, m_userStore(usr_store)
 	, m_eventDispatcher(dispatcher)
 	, m_shouldClose(false)
 {
+	glfwSetErrorCallback([](int error_code, const char* description) {
+		TB_LOG_CORE_CRT("GLFW encountered an error:\nDetails:\n\tError Code: {}\n\tDescription: {}", error_code, description);
+	});
 	if (!glfwInit())
 	{
-		//TODO: Implement logging and error management
+		TB_LOG_CORE_CRT("GLFW failed to initialize.");
+		m_shouldClose = true;
+		return;
 	}
 
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
@@ -27,16 +35,16 @@ ViewManager::ViewManager(
 
 	float mainScale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
 	m_nativeWindow = glfwCreateWindow(
-		(int)(static_cast<float>(view_context.width) * mainScale),
-		(int)(static_cast<float>(view_context.height) * mainScale),
-		view_context.title.c_str(),
+		(int)(static_cast<float>(window_context.width) * mainScale),
+		(int)(static_cast<float>(window_context.height) * mainScale),
+		window_context.title.c_str(),
 		nullptr,
 		nullptr
 	);
 
 	if (m_nativeWindow == nullptr)
 	{
-		//TODO: Implement logging
+		TB_LOG_CORE_CRT("GLFW native windows couldn't be initialized. Check error logs for more details.");
 		// We do not allow the UI to start
 		m_shouldClose = true;
 	}
@@ -62,13 +70,19 @@ ViewManager::ViewManager(
 		glfwSetWindowUserPointer(m_nativeWindow, this);
 
 		glfwSetWindowCloseCallback(m_nativeWindow, [](GLFWwindow* window) {
-			ViewManager* manager = static_cast<tb::ui::ViewManager*>(glfwGetWindowUserPointer(window));
+			auto manager = static_cast<tb::ui::ViewManager*>(glfwGetWindowUserPointer(window));
 			manager->Close();
 		});
+
+		m_eventDispatcher.RegisterListener<tb::events::PushView>(
+			TB_BIND_LISTENER(OnPushView)
+		);
+
+		TB_LOG_CORE_INF("Window context initialized succesfully. Details:\n\tWindow Size: {}x{}\n\tVSYNC: {}", window_context.width, window_context.height, "Yes");
 	}
 }
 
-bool ViewManager::ShouldClose()
+bool ViewManager::ShouldClose() const
 {
 	return m_shouldClose;
 }
@@ -85,7 +99,15 @@ void ViewManager::PollEvents()
 
 void ViewManager::Update()
 {
+	for (const auto& view : m_globalViews)
+	{
+		view->Update();
+	}
 
+	for (const auto& view : m_userViews)
+	{
+		view->Update();
+	}
 }
 
 void ViewManager::Render()
@@ -95,6 +117,16 @@ void ViewManager::Render()
 	ImGui_ImplOpenGL3_NewFrame();
 	ImGui_ImplGlfw_NewFrame();
 	ImGui::NewFrame();
+
+	for (const auto& view : m_globalViews)
+	{
+		view->Render();
+	}
+
+	for (const auto& view : m_userViews)
+	{
+		view->Render();
+	}
 
 	ImGui::Render();
 	int displayWidth{ 0 };
@@ -111,6 +143,9 @@ void ViewManager::Render()
 
 ViewManager::~ViewManager()
 {
+	m_userViews.clear();
+	m_globalViews.clear();
+
 	ImGui_ImplOpenGL3_Shutdown();
 	ImGui_ImplGlfw_Shutdown();
 	ImGui::DestroyContext();
@@ -118,6 +153,39 @@ ViewManager::~ViewManager()
 	glfwDestroyWindow(m_nativeWindow);
 	glfwTerminate();
 	m_nativeWindow = nullptr;
+}
+
+void ViewManager::OnPushView(const tb::events::PushView& event)
+{
+	auto viewContext = std::make_unique<tb::ui::ViewContext>(
+		std::move(m_eventDispatcher.GetScopedDispatcher()),
+		m_systemStore,
+		m_userStore,
+		m_i18n
+	);
+
+	if (auto view = event.CreateView(std::move(viewContext)); view != nullptr)
+	{
+		switch (view->GetLayerType())
+			{
+			case tb::ui::LayerType::Global:
+			{
+				m_globalViews.emplace_back(std::move(view));
+				break;
+			}
+			case tb::ui::LayerType::User:
+			{
+				m_userViews.emplace_back(std::move(view));
+				break;
+			}
+			case tb::ui::LayerType::Unknown:
+			{
+				//TODO: Handle unknown view layer type
+				break;
+			}
+		}
+	}
+	event.Handled = true;
 }
 
 } // ns tb::ui

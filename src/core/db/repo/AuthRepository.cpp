@@ -58,15 +58,15 @@ tb::dto::DataResult<tb::dto::Identity> AuthRepository::SignUp(const tb::dto::Sig
 			result.data.guid = identityPtr->GetEmail();
 		}
 	}
-	catch (const Wt::Dbo::Exception&)
+	catch (const Wt::Dbo::Exception& e)
 	{
 		error = true;
-		errorMsg = "Error while processing sign-up.";
+		errorMsg = std::format("Error while processing sign-up. Details: {}", e.what());
 	}
-	catch (const std::runtime_error&)
+	catch (const std::runtime_error& e)
 	{
 		error = true;
-		errorMsg = "An unknown error occured during sign-up. Try again later.";
+		errorMsg = std::format("An unknown error occured during sign-up. Try again later. Details: {}", e.what());
 	}
 
 	if (error)
@@ -120,11 +120,21 @@ tb::dto::DataResult<tb::dto::Identity> AuthRepository::SignIn(const tb::dto::Sig
 				}
 			}
 		}
+		else
+		{
+			error = true;
+			errorMsg = "An account with this email address does not exists!.";
+		}
 	}
 	catch (const Wt::Dbo::Exception& e)
 	{
 		error = true;
-		errorMsg = "Database error while processing sign-in.";
+		errorMsg = std::format("Error while processing sign-in. Details: {}", e.what());
+	}
+	catch (const std::runtime_error& e)
+	{
+		error = true;
+		errorMsg = std::format("An unknown error occured during sign-in. Try again later. Details: {}", e.what());
 	}
 
 	if (error)

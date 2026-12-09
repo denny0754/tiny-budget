@@ -1,0 +1,29 @@
+{
+  "app": {
+    "title": "Tiny Budget"
+  },
+  "auth": {
+    "title": "Authentification",
+    "fields": {
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "confirm_password": "Confirmer le mot de passe",
+      "first_name": "Prénom",
+      "last_name": "Nom"
+    },
+    "sign_in": {
+      "title": "Connexion",
+      "submit": "Se connecter"
+    },
+    "sign_up": {
+      "title": "Créer un compte",
+      "submit": "S'inscrire"
+    },
+    "errors": {
+      "invalid_credentials": "E-mail ou mot de passe invalide.",
+      "email_already_used": "Un compte avec cet e-mail existe déjà.",
+      "weak_password": "Le mot de passe doit contenir au moins {{min_length}} caractères.",
+      "passwords_mismatch": "Les mots de passe ne correspondent pas."
+    }
+  }
+}

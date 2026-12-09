@@ -3,12 +3,15 @@
 
 #include "ui/stores/SystemStore.hpp"
 #include "ui/stores/UserStore.hpp"
-#include "ui/ViewContext.hpp"
+#include "ui/WindowContext.hpp"
+#include "ui/views/GenericView.hpp"
 #include "events/Dispatcher.hpp"
+#include "events/PushView.hpp"
 
 #include <glfw/glfw3.h>
 
 #include <memory>
+#include <vector>
 
 namespace tb::ui
 {
@@ -17,12 +20,13 @@ class ViewManager
 {
 public:
 	ViewManager(
-		const tb::ui::SystemStore& sys_store, const tb::ui::UserStore& usr_store,
+		tb::ui::SystemStore& sys_store, tb::ui::UserStore& usr_store,
 		tb::events::Dispatcher& dispatcher,
-		const tb::ui::ViewContext& view_context = {1280, 720, "Tiny-Budget"}
+		tb::utils::i18n& i18n,
+		const tb::ui::WindowContext& window_context = {1280, 720, "Tiny-Budget"}
 	);
 
-	bool ShouldClose();
+	bool ShouldClose() const;
 
 	void PollEvents();
 
@@ -35,12 +39,20 @@ public:
 	~ViewManager();
 
 private:
+
+	void OnPushView(const tb::events::PushView& event);
+
+private:
 	GLFWwindow* m_nativeWindow;
 
-	const tb::ui::SystemStore& m_systemStore;
-	const tb::ui::UserStore& m_userStore;
+	tb::utils::i18n& m_i18n;
+	tb::ui::SystemStore& m_systemStore;
+	tb::ui::UserStore& m_userStore;
 
 	tb::events::Dispatcher& m_eventDispatcher;
+
+	std::vector<std::unique_ptr<tb::ui::GenericView>> m_globalViews;
+	std::vector<std::unique_ptr<tb::ui::GenericView>> m_userViews;
 
 	bool m_shouldClose;
 };

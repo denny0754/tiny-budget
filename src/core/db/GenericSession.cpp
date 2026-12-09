@@ -1,4 +1,5 @@
 #include "GenericSession.hpp"
+#include "utils/Logger.hpp"
 
 #include <Wt/Dbo/backend/Sqlite3.h>
 
@@ -10,6 +11,7 @@ void GenericSession::Open(
 	const std::string& hexKey256
 )
 {
+	TB_LOG_CORE_INF("Opening database '{}'.", dbPath);
 	bool isMemoryDb = dbPath == ":memory:";
 	bool error = false;
 
@@ -36,7 +38,7 @@ void GenericSession::Open(
 	}
 	catch (Wt::Dbo::Exception& e)
 	{
-		std::cerr << "Error: " << e.what() << std::endl;
+		TB_LOG_CORE_CRT("Error while opening security database. Details below: \n\t{}", e.what());
 		error = true;
 	}
 
@@ -58,6 +60,7 @@ void GenericSession::Migrate()
 
 	const int currentVersion = m_session->query<int>("SELECT user_version FROM pragma_user_version").resultValue();
 	const int targetVersion = ApplyMigrations(currentVersion);
+	TB_LOG_CORE_DBG("Migrating database from version '{}' to '{}'.", currentVersion, targetVersion);
 
 	if (targetVersion < currentVersion)
 	{

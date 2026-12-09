@@ -12,7 +12,11 @@ void SecuritySession::MapClasses()
 
 int SecuritySession::ApplyMigrations(int currentVersion)
 {
-	return currentVersion;
+	if (currentVersion == 0)
+	{
+		Session()->createTables();
+	}
+	return ++currentVersion;
 }
 
 } // ns tb::db

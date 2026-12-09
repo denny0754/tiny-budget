@@ -18,6 +18,8 @@
 namespace tb::events
 {
 
+#define TB_BIND_LISTENER(fn) [this](auto&&... args) -> decltype(auto) { return this->fn(std::forward<decltype(args)>(args)...); }
+
 template<class Ev>
 using ListenerRef = std::function<void(const Ev&)>;
 

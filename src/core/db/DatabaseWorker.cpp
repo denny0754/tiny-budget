@@ -1,4 +1,5 @@
 #include "DatabaseWorker.hpp"
+#include "utils/Logger.hpp"
 
 namespace tb::db
 {
@@ -15,6 +16,7 @@ void DatabaseWorker::Stop()
 
 void DatabaseWorker::InitializeSecuritySession(const std::string& dbPath, const std::string& hexKey256)
 {
+	TB_LOG_CORE_DBG("Initializing Security Session.");
 	m_securitySession = std::make_unique<tb::db::SecuritySession>();
 	m_securitySession->Open(dbPath, hexKey256);
 }
@@ -30,7 +32,14 @@ void DatabaseWorker::Run(std::stop_token token)
 	while (!token.stop_requested())
 	{
 		{
-			std::lock_guard<std::mutex> lock(m_mutex);
+			std::unique_lock<std::mutex> lock(m_mutex);
+			m_conditionalWait.wait(lock, token, [this] { return !m_tasks.empty(); });
+
+			if (token.stop_requested())
+			{
+				break;
+			}
+
 			m_execTasks.swap(m_tasks);
 		}
 
@@ -61,6 +70,7 @@ void DatabaseWorker::Run(std::stop_token token)
 				}
 			}
 		}
+		m_execTasks.clear();
 	}
 }
 
@@ -71,6 +81,7 @@ void DatabaseWorker::PostSystemTask(std::function<void(const tb::db::SecuritySes
 	data.handler = std::move(task);
 	data.type = InternalTaskType::SystemTask;
 	m_tasks.emplace_back(std::move(data));
+	m_conditionalWait.notify_one();
 }
 
 void DatabaseWorker::PostUserTask(std::function<void(const tb::db::UserSession&)> task)
@@ -80,6 +91,7 @@ void DatabaseWorker::PostUserTask(std::function<void(const tb::db::UserSession&)
 	data.handler = std::move(task);
 	data.type = InternalTaskType::UserTask;
 	m_tasks.emplace_back(std::move(data));
+	m_conditionalWait.notify_one();
 }
 
 } // ns tb::db

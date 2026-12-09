@@ -6,6 +6,7 @@
 #include "ui/stores/UserStore.hpp"
 #include "ui/ViewManager.hpp"
 #include "events/Dispatcher.hpp"
+#include "utils/i18n.hpp"
 
 #include <memory>
 
@@ -22,6 +23,9 @@ public:
 	~Application();
 
 private:
+	void BootstrapInitialView();
+
+private:
 	std::unique_ptr<tb::ui::SystemStore> m_sysStore;
 	std::unique_ptr<tb::ui::UserStore> m_usrStore;
 
@@ -31,6 +35,7 @@ private:
 
 	std::unique_ptr<tb::events::Dispatcher> m_eventDispatcher;
 
+	std::unique_ptr<tb::utils::i18n> m_i18n;
 }; // cl Application
 
 } // ns tb::core

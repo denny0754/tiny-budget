@@ -11,24 +11,23 @@ find_package(imgui CONFIG REQUIRED)
 
 # Headless core library
 add_library(tb-core-lib STATIC
-	# Database
 	"core/db/DatabaseWorker.cpp"
-	
 	"core/db/GenericSession.cpp"
 	"core/db/SecuritySession.cpp"
 	"core/db/UserSession.cpp"
-
 	"core/db/repo/AuthRepository.cpp"
+	"core/app/Application.cpp"
 
 	"ui/stores/SystemStore.cpp"
 	"ui/stores/UserStore.cpp"
 	"ui/stores/AuthStore.cpp"
+	"ui/ViewManager.cpp"
+	"ui/views/AuthForm.cpp"
 
 	"events/Dispatcher.cpp"
 
-	"core/app/Application.cpp"
-
-	"ui/ViewManager.cpp"
+	"utils/i18n.cpp"
+	"utils/Logger.cpp"
 )
 
 target_include_directories(tb-core-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")
@@ -68,4 +67,13 @@ target_link_libraries(
 	glfw
 	OpenGL::GL
 	imgui::imgui
+)
+
+# Copy locales directory next to the compiled executable
+add_custom_command(
+	TARGET tb-app POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+		"${PROJECT_SOURCE_DIR}/locales"
+		"$<TARGET_FILE_DIR:tb-app>/locales"
+	COMMENT "Copying locales directory to $<TARGET_FILE_DIR:tb-app>/locales"
 )
