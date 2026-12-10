@@ -51,8 +51,7 @@ public:
     template<class Action>
     void persist(Action& action)
     {
-        // Auto-update timestamps when writing to database
-        if (!action.getsValue())
+        if (action.getsValue())
         {
             m_updatedOn = Wt::WDateTime::currentDateTime();
             if (m_createdOn.isNull())
@@ -75,6 +74,10 @@ protected:
     Wt::WDateTime m_createdOn;
     Wt::WDateTime m_updatedOn;
 }; // cl BaseObject
+
+
+constexpr static int LATEST_USER_SCHEMA_VERSION = 1;
+constexpr static int LATEST_SECURITY_SCHEMA_VERSION = 1;
 
 } // ns tb::dbo
 

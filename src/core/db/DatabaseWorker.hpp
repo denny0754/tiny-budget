@@ -34,8 +34,6 @@ public:
 private:
 	void Run(std::stop_token token);
 
-	std::jthread m_executor;
-
 	std::unique_ptr<tb::db::SecuritySession> m_securitySession;
 	std::unique_ptr<tb::db::UserSession> m_userSession;
 
@@ -59,6 +57,8 @@ private:
 	std::mutex m_mutex;
 
 	std::condition_variable_any m_conditionalWait;
+
+	std::jthread m_executor;
 
 }; // cl DatabaseWorker
 

@@ -9,6 +9,8 @@ find_package(OpenGL REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
 
+include("${PROJECT_SOURCE_DIR}/cmake/DatabaseMigration.cmake")
+
 # Headless core library
 add_library(tb-core-lib STATIC
 	"core/db/DatabaseWorker.cpp"
@@ -16,6 +18,8 @@ add_library(tb-core-lib STATIC
 	"core/db/SecuritySession.cpp"
 	"core/db/UserSession.cpp"
 	"core/db/repo/AuthRepository.cpp"
+	"core/models/dbo/migrations/User.cpp"
+	"core/models/dbo/migrations/Security.cpp"
 	"core/app/Application.cpp"
 
 	"ui/stores/SystemStore.cpp"
@@ -29,6 +33,8 @@ add_library(tb-core-lib STATIC
 	"utils/i18n.cpp"
 	"utils/Logger.cpp"
 )
+
+tb_configure_migration_seeds(tb-core-lib)
 
 target_include_directories(tb-core-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")
 target_compile_features(tb-core-lib PUBLIC cxx_std_20)
@@ -73,7 +79,7 @@ target_link_libraries(
 add_custom_command(
 	TARGET tb-app POST_BUILD
 	COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
-		"${PROJECT_SOURCE_DIR}/locales"
+		"${PROJECT_SOURCE_DIR}/resources/locales"
 		"$<TARGET_FILE_DIR:tb-app>/locales"
 	COMMENT "Copying locales directory to $<TARGET_FILE_DIR:tb-app>/locales"
 )

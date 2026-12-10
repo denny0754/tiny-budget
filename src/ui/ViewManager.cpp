@@ -157,8 +157,9 @@ ViewManager::~ViewManager()
 
 void ViewManager::OnPushView(const tb::events::PushView& event)
 {
+	auto scopedDispatcher = m_eventDispatcher.GetScopedDispatcher();
 	auto viewContext = std::make_unique<tb::ui::ViewContext>(
-		std::move(m_eventDispatcher.GetScopedDispatcher()),
+		std::move(scopedDispatcher),
 		m_systemStore,
 		m_userStore,
 		m_i18n

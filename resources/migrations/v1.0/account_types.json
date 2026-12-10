@@ -1,0 +1,38 @@
+[
+  {
+    "code": "AST",
+    "labels": {
+      "en": "Asset",
+      "fr": "Actif",
+      "es": "Activo",
+      "it": "Attività"
+    }
+  },
+  {
+    "code": "EXP",
+    "labels": {
+      "en": "Expense",
+      "fr": "Dépense",
+      "es": "Gasto",
+      "it": "Uscita"
+    }
+  },
+  {
+    "code": "LIA",
+    "labels": {
+      "en": "Liability",
+      "fr": "Passif",
+      "es": "Pasivo",
+      "it": "Passività"
+    }
+  },
+  {
+    "code": "INC",
+    "labels": {
+      "en": "Income",
+      "fr": "Revenu",
+      "es": "Ingreso",
+      "it": "Entrata"
+    }
+  }
+]

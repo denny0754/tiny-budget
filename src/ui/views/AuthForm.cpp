@@ -1,4 +1,5 @@
 #include "ui/views/AuthForm.hpp"
+#include "events/SignedIn.hpp"
 #include "utils/Logger.hpp"
 
 #include <format>
@@ -258,7 +259,18 @@ tb::ui::LayerType AuthForm::GetLayerType()
 
 void AuthForm::OnSignIn(const AuthStore::SignInResult& result)
 {
-	TB_LOG_CORE_DBG("OnSignIn postsed: {}", result.error_message);
+	if (result.error)
+	{
+		TB_LOG_CORE_DBG("OnSignIn postsed: {}", result.error_message);
+		m_errorKey = result.error_message;
+	}
+	else
+	{
+		TB_LOG_CORE_DBG("User signed-in succesfully.");
+		GetContext()->eventDispatcher->Push<tb::events::SignedIn>(
+			result.data.guid
+		);
+	}		
 	m_isProcessing = false;
 }
 

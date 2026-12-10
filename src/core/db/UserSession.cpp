@@ -1,6 +1,7 @@
 #include "UserSession.hpp"
 
 #include "core/models/dbo/User.hpp"
+#include "core/models/dbo/migrations/User.hpp"
 
 namespace tb::db
 {
@@ -23,11 +24,11 @@ void UserSession::MapClasses()
 
 int UserSession::ApplyMigrations(int currentVersion)
 {
-	if (currentVersion == 0)
+	if (currentVersion == 0 && tb::dbo::mgr::user::MigrationV1_0(Session()))
 	{
-		Session()->createTables();
+		return currentVersion;
 	}
-	return ++currentVersion;
+	return tb::dbo::LATEST_USER_SCHEMA_VERSION;
 }
 
 } // ns tb::db

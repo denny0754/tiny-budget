@@ -1,0 +1,68 @@
+[
+  {
+    "code": "ACT",
+    "is_enabled": true,
+    "texts": {
+      "en": {
+        "label": "Active",
+        "description": "The book is active and allows recording new transactions."
+      },
+      "fr": {
+        "label": "Actif",
+        "description": "Le livre est actif et permet d'enregistrer de nouvelles opérations."
+      },
+      "es": {
+        "label": "Activo",
+        "description": "El libro está activo y permite registrar nuevas transacciones."
+      },
+      "it": {
+        "label": "Attivo",
+        "description": "Il libro è attivo e consente di registrare nuove transazioni."
+      }
+    }
+  },
+  {
+    "code": "OBS",
+    "is_enabled": true,
+    "texts": {
+      "en": {
+        "label": "Obsolete",
+        "description": "The book is archived for historical reference and is read-only."
+      },
+      "fr": {
+        "label": "Obsolète",
+        "description": "Le livre est archivé à titre historique et est en lecture seule."
+      },
+      "es": {
+        "label": "Obsoleto",
+        "description": "El libro está archivado como referencia histórica y es de solo lectura."
+      },
+      "it": {
+        "label": "Obsoleto",
+        "description": "Il libro è archiviato come riferimento storico ed è in sola lettura."
+      }
+    }
+  },
+  {
+    "code": "BLK",
+    "is_enabled": true,
+    "texts": {
+      "en": {
+        "label": "Blocked",
+        "description": "The book is temporarily locked and cannot be modified."
+      },
+      "fr": {
+        "label": "Bloqué",
+        "description": "Le livre est temporairement verrouillé et ne peut pas être modifié."
+      },
+      "es": {
+        "label": "Bloqueado",
+        "description": "El libro está bloqueado temporalmente y no se puede modificar."
+      },
+      "it": {
+        "label": "Bloccato",
+        "description": "Il libro è temporaneamente bloccato e non può essere modificato."
+      }
+    }
+  }
+]

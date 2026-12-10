@@ -1,0 +1,11 @@
+#ifndef TB_GENERATED_MIGRATION_SEEDS_HPP
+#define TB_GENERATED_MIGRATION_SEEDS_HPP
+
+#include <string_view>
+
+namespace tb::dbo::mgr::seeds
+{
+@TB_GENERATED_SEED_NAMESPACES@
+} // ns tb::dbo::mgr::seeds
+
+#endif

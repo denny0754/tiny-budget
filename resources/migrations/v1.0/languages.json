@@ -1,0 +1,22 @@
+[
+  {
+    "code": "en",
+    "english_label": "English",
+    "native_label": "English"
+  },
+  {
+    "code": "fr",
+    "english_label": "French",
+    "native_label": "Français"
+  },
+  {
+    "code": "es",
+    "english_label": "Spanish",
+    "native_label": "Español"
+  },
+  {
+    "code": "it",
+    "english_label": "Italian",
+    "native_label": "Italiano"
+  }
+]

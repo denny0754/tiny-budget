@@ -7,6 +7,7 @@
 #include "ui/ViewManager.hpp"
 #include "events/Dispatcher.hpp"
 #include "utils/i18n.hpp"
+#include "events/SignedIn.hpp"
 
 #include <memory>
 
@@ -24,6 +25,8 @@ public:
 
 private:
 	void BootstrapInitialView();
+	
+	void OnSignedIn(const tb::events::SignedIn& event);
 
 private:
 	std::unique_ptr<tb::ui::SystemStore> m_sysStore;
@@ -33,7 +36,7 @@ private:
 
 	std::unique_ptr<tb::ui::ViewManager> m_viewManager;
 
-	std::unique_ptr<tb::events::Dispatcher> m_eventDispatcher;
+	std::shared_ptr<tb::events::Dispatcher> m_eventDispatcher;
 
 	std::unique_ptr<tb::utils::i18n> m_i18n;
 }; // cl Application

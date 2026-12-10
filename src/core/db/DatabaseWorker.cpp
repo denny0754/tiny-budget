@@ -11,7 +11,14 @@ void DatabaseWorker::Start()
 
 void DatabaseWorker::Stop()
 {
-	m_executor.request_stop();
+	if (m_executor.joinable())
+	{
+		m_executor.request_stop();
+		m_executor.join();
+	}
+
+	m_userSession.reset();
+	m_securitySession.reset();
 }
 
 void DatabaseWorker::InitializeSecuritySession(const std::string& dbPath, const std::string& hexKey256)
@@ -23,6 +30,7 @@ void DatabaseWorker::InitializeSecuritySession(const std::string& dbPath, const 
 
 void DatabaseWorker::InitializeUserSession(const std::string& dbPath, const std::string& hexKey256)
 {
+	TB_LOG_CORE_DBG("Initializing User Database Session: {}", dbPath);
 	m_userSession = std::make_unique<tb::db::UserSession>();
 	m_userSession->Open(dbPath, hexKey256);
 }
