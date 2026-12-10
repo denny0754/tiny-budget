@@ -30,9 +30,17 @@ void DatabaseWorker::InitializeSecuritySession(const std::string& dbPath, const 
 
 void DatabaseWorker::InitializeUserSession(const std::string& dbPath, const std::string& hexKey256)
 {
-	TB_LOG_CORE_DBG("Initializing User Database Session: {}", dbPath);
-	m_userSession = std::make_unique<tb::db::UserSession>();
-	m_userSession->Open(dbPath, hexKey256);
+	std::scoped_lock<std::mutex> lock(m_mutex);
+	InternalTaskData data{};
+	data.type = InternalTaskType::ControlTask;
+	data.handler = [this, dbPath, hexKey256]()
+		{
+			TB_LOG_CORE_DBG("Initializing User Database Session: {}", dbPath);
+			m_userSession = std::make_unique<tb::db::UserSession>();
+			m_userSession->Open(dbPath, hexKey256);
+		};
+	m_tasks.emplace_back(std::move(data));
+	m_conditionalWait.notify_one();
 }
 
 void DatabaseWorker::Run(std::stop_token token)
@@ -40,7 +48,7 @@ void DatabaseWorker::Run(std::stop_token token)
 	while (!token.stop_requested())
 	{
 		{
-			std::unique_lock<std::mutex> lock(m_mutex);
+			std::unique_lock lock(m_mutex);
 			m_conditionalWait.wait(lock, token, [this] { return !m_tasks.empty(); });
 
 			if (token.stop_requested())
@@ -74,6 +82,7 @@ void DatabaseWorker::Run(std::stop_token token)
 				default:
 				{
 					//TODO: Log "Unknown database task type"
+					TB_LOG_CORE_WRN("Unknown database task type pushed to queue. Ignoring the entry.");
 					break;
 				}
 			}
@@ -84,7 +93,7 @@ void DatabaseWorker::Run(std::stop_token token)
 
 void DatabaseWorker::PostSystemTask(std::function<void(const tb::db::SecuritySession&)> task)
 {
-	std::lock_guard<std::mutex> lock(m_mutex);
+	std::scoped_lock<std::mutex> lock(m_mutex);
 	InternalTaskData data{};
 	data.handler = std::move(task);
 	data.type = InternalTaskType::SystemTask;
@@ -94,10 +103,30 @@ void DatabaseWorker::PostSystemTask(std::function<void(const tb::db::SecuritySes
 
 void DatabaseWorker::PostUserTask(std::function<void(const tb::db::UserSession&)> task)
 {
-	std::lock_guard<std::mutex> lock(m_mutex);
+	std::scoped_lock<std::mutex> lock(m_mutex);
 	InternalTaskData data{};
 	data.handler = std::move(task);
 	data.type = InternalTaskType::UserTask;
+	m_tasks.emplace_back(std::move(data));
+	m_conditionalWait.notify_one();
+}
+
+void DatabaseWorker::CloseUserSession()
+{
+	std::scoped_lock<std::mutex> lock(m_mutex);
+
+	// Discard any pending queries queued for the session being closed
+	std::erase_if(m_tasks, [](const InternalTaskData& task) {
+		return task.type == InternalTaskType::UserTask;
+		});
+
+	InternalTaskData data{};
+	data.type = InternalTaskType::ControlTask;
+	data.handler = [this]()
+		{
+			TB_LOG_CORE_DBG("Closing User Database Session.");
+			m_userSession.reset();
+		};
 	m_tasks.emplace_back(std::move(data));
 	m_conditionalWait.notify_one();
 }

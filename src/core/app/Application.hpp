@@ -8,6 +8,7 @@
 #include "events/Dispatcher.hpp"
 #include "utils/i18n.hpp"
 #include "events/SignedIn.hpp"
+#include "events/SignedOut.hpp"
 
 #include <memory>
 
@@ -27,6 +28,8 @@ private:
 	void BootstrapInitialView();
 	
 	void OnSignedIn(const tb::events::SignedIn& event);
+
+	void OnSignedOut(const tb::events::SignedOut& event);
 
 private:
 	std::unique_ptr<tb::ui::SystemStore> m_sysStore;

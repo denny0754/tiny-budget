@@ -61,4 +61,9 @@ void AuthStore::SignIn(tb::dto::SignInCommand data, AuthStore::AuthCallback<Auth
 	return m_currentIdentity;
 }
 
+void AuthStore::ResetStore()
+{
+	m_currentIdentity = {};
+}
+
 } // ns tb::ui

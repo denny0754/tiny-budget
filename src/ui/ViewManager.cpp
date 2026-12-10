@@ -99,6 +99,11 @@ void ViewManager::PollEvents()
 
 void ViewManager::Update()
 {
+	//NOTE: Update methods are not currently being used and are not forseen to be
+	//		actually used in the future. This is mostly because logic is already being
+	//		applied inside ::Render() methods.
+	//		At the current state of the application, ::Update() methods will stay as
+	//		empty ones, with hope of having a usage for them. If not, they will be removed.
 	for (const auto& view : m_globalViews)
 	{
 		view->Update();
@@ -187,6 +192,12 @@ void ViewManager::OnPushView(const tb::events::PushView& event)
 		}
 	}
 	event.Handled = true;
+}
+
+void ViewManager::Reset()
+{
+	m_userViews.clear();
+	m_globalViews.clear();
 }
 
 } // ns tb::ui

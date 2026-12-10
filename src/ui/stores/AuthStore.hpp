@@ -29,6 +29,9 @@ public:
 
 	[[nodiscard]] const tb::dto::Identity& GetCurrentIdentity() const noexcept;
 
+protected:
+	void ResetStore() override;
+
 private:
 	tb::db::DatabaseWorker& m_dbWorker;
 

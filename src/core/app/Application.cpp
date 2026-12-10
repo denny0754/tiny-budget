@@ -13,6 +13,9 @@ namespace tb::core
 
 Application::Application()
 {
+	//IMPORTANT: TinyBudget currently relies on hard-coded paths and configuration.
+	//			 In the future, a JSON configuration will be used to load general
+	//			 application settings as well as cached data(e.g.: last email signed-in).
 	TB_LOG_CORE_INF("Tiny-Budget application started.");
 
 	m_i18n = std::make_unique<tb::utils::i18n>();
@@ -35,18 +38,20 @@ Application::Application()
 	m_viewManager = std::make_unique<tb::ui::ViewManager>(*m_sysStore, *m_usrStore, *m_eventDispatcher, *m_i18n);
 	TB_LOG_CORE_DBG("View Manager instance created and initialized.");
 
+	m_eventDispatcher->RegisterListener<tb::events::SignedIn>(TB_BIND_LISTENER(OnSignedIn));
+	m_eventDispatcher->RegisterListener<tb::events::SignedOut>(TB_BIND_LISTENER(OnSignedOut));
+
 	BootstrapInitialView();
 	TB_LOG_CORE_INF("Tiny-Budget application bootstrapped succesfully.");
-
-	m_eventDispatcher->RegisterListener<tb::events::SignedIn>(TB_BIND_LISTENER(OnSignedIn));
 }
 
 void Application::Run()
 {
+#ifndef NDEBUG
 	using clock = std::chrono::steady_clock;
-
 	auto lastLogTime = clock::now();
 	std::uint64_t frameCount = 0;
+#endif
 
 	while (!m_viewManager->ShouldClose())
 	{
@@ -60,8 +65,9 @@ void Application::Run()
 
 		m_viewManager->Update();
 		m_viewManager->Render();
-		++frameCount;
 
+#ifndef NDEBUG
+		++frameCount;
 		const auto now = clock::now();
 		const std::chrono::duration<double> elapsed = now - lastLogTime;
 		if (elapsed >= std::chrono::seconds(10))
@@ -72,6 +78,7 @@ void Application::Run()
 			frameCount = 0;
 			lastLogTime = now;
 		}
+#endif
 	}
 }
 
@@ -88,7 +95,24 @@ void Application::BootstrapInitialView()
 
 void Application::OnSignedIn(const tb::events::SignedIn& event)
 {
+	//OPTIMIZE: DatabaseWorker should manage the WHERE files are stored. Here, we should just
+	//			give the initialization session the UUID of the user and the hex-key to decrypt
+	//			the database(currently not being handled).
 	m_dbWorker->InitializeUserSession(std::format("./data/{}.db", event.GetIdentityGuid()), "");
+	event.Handled = true;
+}
+
+void Application::OnSignedOut(const tb::events::SignedOut& event)
+{
+	//NOTE: This logic is currently enough with some minor attention points for the future:
+	//		*Store::Reset() should reset only data. User must be able to sign-in again after a logout.
+	//		Duplicate SignedOut event(edge case): if it haver happens, it needs to be managed by making this event idempotent
+	//		otherwise, two or more AuthForm views could theoretically be generated, N-1 of which will remain active, which could cause confusion.
+	m_dbWorker->CloseUserSession();
+	m_usrStore->Reset();
+	m_sysStore->Reset();
+	m_viewManager->Reset();
+	TB_CREATE_PUSH_VIEW_EVENT_CMD(m_eventDispatcher, tb::ui::AuthForm, nullptr);
 	event.Handled = true;
 }
 

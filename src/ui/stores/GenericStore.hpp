@@ -28,6 +28,15 @@ public:
 	 */
 	virtual ~GenericStore() = default;
 
+	void Reset() const
+	{
+		for (const auto& [typ, store]: m_subStores)
+		{
+			store->Reset();
+			store->ResetStore();
+		}
+	}
+
 	/**
 	 * @brief Dequeues and executes all pending tasks across sub-stores and this store on the calling thread.
 	 */
@@ -106,6 +115,8 @@ public:
 	}
 
 protected:
+	virtual void ResetStore() = 0;
+
 	/**
 	 * @brief Constructs and registers a sub-store instance, forwarding constructor arguments.
 	 * @tparam SubStore Derived GenericStore type to instantiate.

@@ -249,7 +249,7 @@ void AuthForm::Render()
 
 void AuthForm::Update()
 {
-
+	//NOTE: No use for this method yet.
 }
 
 tb::ui::LayerType AuthForm::GetLayerType()
@@ -270,6 +270,7 @@ void AuthForm::OnSignIn(const AuthStore::SignInResult& result)
 		GetContext()->eventDispatcher->Push<tb::events::SignedIn>(
 			result.data.guid
 		);
+		Close();
 	}		
 	m_isProcessing = false;
 }

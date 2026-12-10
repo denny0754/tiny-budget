@@ -27,6 +27,8 @@ public:
 
 	void InitializeUserSession(const std::string& dbPath, const std::string& hexKey256);
 
+	void CloseUserSession();
+
 	void PostSystemTask(std::function<void(const tb::db::SecuritySession&)> task);
 
 	void PostUserTask(std::function<void(const tb::db::UserSession&)> task);
@@ -40,14 +42,16 @@ private:
 	enum class InternalTaskType
 	{
 		SystemTask,
-		UserTask
+		UserTask,
+		ControlTask
 	}; // ec InternalTaskType
 
 	struct InternalTaskData
 	{
 		using SystemTaskHandlerRef = std::function<void(const tb::db::SecuritySession&)>;
 		using UserTaskHandlerRef = std::function<void(const tb::db::UserSession&)>;
-		std::variant<SystemTaskHandlerRef, UserTaskHandlerRef> handler;
+		using ControlTaskHandlerRef = std::function<void()>;
+		std::variant<SystemTaskHandlerRef, UserTaskHandlerRef, ControlTaskHandlerRef> handler;
 		InternalTaskType type;
 	}; // st InternalTaskData
 

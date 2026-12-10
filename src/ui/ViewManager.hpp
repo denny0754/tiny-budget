@@ -36,6 +36,8 @@ public:
 
 	void Close();
 
+	void Reset();
+
 	~ViewManager();
 
 private:

@@ -12,6 +12,9 @@ class UserStore : public tb::ui::GenericStore
 public:
 	explicit UserStore(const tb::db::DatabaseWorker& db_worker);
 
+protected:
+	void ResetStore() override;
+
 private:
 	const tb::db::DatabaseWorker& m_dbWorker;
 }; // cl UserStore

@@ -10,4 +10,9 @@ SystemStore::SystemStore(tb::db::DatabaseWorker& db_worker)
 	RegisterSubStore<tb::ui::AuthStore>(m_dbWorker);
 }
 
+void SystemStore::ResetStore()
+{
+	
+}
+
 } // ns tb::ui

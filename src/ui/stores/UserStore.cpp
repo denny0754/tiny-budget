@@ -9,4 +9,9 @@ UserStore::UserStore(const tb::db::DatabaseWorker& db_worker)
 
 }
 
+void UserStore::ResetStore()
+{
+	
+}
+
 } // ns tb::ui

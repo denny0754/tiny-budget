@@ -12,6 +12,9 @@ class SystemStore : public tb::ui::GenericStore
 public:
 	explicit SystemStore(tb::db::DatabaseWorker& db_worker);
 
+protected:
+	void ResetStore() override;
+
 private:
 	tb::db::DatabaseWorker& m_dbWorker;
 }; // cl SystemStore
