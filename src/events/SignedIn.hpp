@@ -23,7 +23,7 @@ struct SignedIn : public tb::events::Event
 
 	const char* GetName() override
 	{
-		return "PushViewEvent";
+		return "SignedInEvent";
 	}
 
 private:
