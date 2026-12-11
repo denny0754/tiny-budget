@@ -190,6 +190,18 @@ TEST_F(I18nTest, ListsAvailableLanguagesFromDirectory)
 	EXPECT_EQ(langs[1], "it");
 }
 
+TEST_F(I18nTest, RefreshesAvailableLanguagesOnReload)
+{
+	tb::utils::i18n loc(m_tempDir, "en");
+	ASSERT_EQ(loc.AvailableLanguages().size(), 2u);
+
+	WriteLocaleFile("fr", R"({"common":{"save":"Enregistrer"}})");
+	EXPECT_EQ(loc.AvailableLanguages().size(), 2u);
+
+	ASSERT_TRUE(loc.Reload());
+	EXPECT_EQ(loc.AvailableLanguages().size(), 3u);
+}
+
 TEST_F(I18nTest, ReloadsModifiedFilesFromDisk)
 {
 	tb::utils::i18n loc(m_tempDir, "en");

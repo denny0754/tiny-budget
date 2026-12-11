@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <initializer_list>
 #include <string>
 #include <string_view>
@@ -42,6 +43,7 @@ public:
 	void SetFallbackLanguage(std::string_view lang);
 
 	[[nodiscard]] std::vector<std::string> GetAvailableLanguages() const;
+	[[nodiscard]] const std::vector<std::string>& AvailableLanguages() const noexcept;
 	[[nodiscard]] bool HasKey(std::string_view key) const;
 
 	// Lookup (returns raw reference; avoids allocations on static strings)
@@ -62,9 +64,16 @@ public:
 #endif
 
 private:
-	using TextMap = std::unordered_map<std::string, std::string>;
+	struct TransparentStringHash
+	{
+		using is_transparent = void;
+		std::size_t operator()(std::string_view value) const noexcept;
+	};
+
+	using TextMap = std::unordered_map<std::string, std::string, TransparentStringHash, std::equal_to<>>;
 
 	bool LoadFileIntoMap(std::string_view lang, TextMap& outMap) const;
+	void RefreshAvailableLanguages();
 	static void FlattenJson(
 		const nlohmann::json& node,
 		const std::string& prefix,
@@ -78,6 +87,7 @@ private:
 
 	TextMap m_texts;
 	TextMap m_fallbackTexts;
+	std::vector<std::string> m_availableLanguages;
 };
 
 } // namespace tb::utils

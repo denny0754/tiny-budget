@@ -37,6 +37,8 @@ private:
 
 	void OnSignUp(const AuthStore::SignUpResult& result);
 
+	void RefreshLocalizedLabels();
+
 private:
 	bool m_isSignUpMode = false;
 	std::array<char, 256> m_emailBuffer{};
@@ -45,6 +47,12 @@ private:
 	std::array<char, 128> m_firstNameBuffer{};
 	std::array<char, 128> m_lastNameBuffer{};
 	std::string m_errorKey{};
+	std::string m_cachedLanguage{};
+	std::string m_windowTitle{};
+	std::string m_signInTabTitle{};
+	std::string m_signUpTabTitle{};
+	std::string m_signInSubmitLabel{};
+	std::string m_signUpSubmitLabel{};
 	bool m_isProcessing{ false };
 }; // cl AuthForm
 
