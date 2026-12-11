@@ -38,6 +38,8 @@ private:
 	std::array<char, 100> m_cNameBuf{};
 	std::array<char, 300> m_cDescBuf{};
 	std::string m_errorMessage{};
+	std::string m_cachedLanguage{};
+	std::string m_createWindowTitle{};
 	bool m_isProcessing{ false };
 }; // cl BooksView
 

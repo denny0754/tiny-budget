@@ -23,6 +23,7 @@ i18n::i18n(
 		m_currentLang = m_fallbackLang;
 		m_texts = m_fallbackTexts;
 	}
+	RefreshAvailableLanguages();
 }
 
 bool i18n::LoadLanguage(std::string_view lang)
@@ -54,6 +55,7 @@ bool i18n::LoadLanguage(std::string_view lang)
 bool i18n::Reload()
 {
 	TB_LOG_CORE_INF("Reloading texts...");
+	RefreshAvailableLanguages();
 	if (!m_fallbackLang.empty())
 	{
 		TextMap reloadedFallback;
@@ -95,12 +97,22 @@ void i18n::SetFallbackLanguage(std::string_view lang)
 
 std::vector<std::string> i18n::GetAvailableLanguages() const
 {
-	std::vector<std::string> languages;
+	return m_availableLanguages;
+}
+
+const std::vector<std::string>& i18n::AvailableLanguages() const noexcept
+{
+	return m_availableLanguages;
+}
+
+void i18n::RefreshAvailableLanguages()
+{
+	m_availableLanguages.clear();
 
 	std::error_code ec;
 	if (!std::filesystem::exists(m_localesDir, ec) || !std::filesystem::is_directory(m_localesDir, ec))
 	{
-		return languages;
+		return;
 	}
 
 	for (const auto& entry : std::filesystem::directory_iterator(m_localesDir, ec))
@@ -112,36 +124,37 @@ std::vector<std::string> i18n::GetAvailableLanguages() const
 
 		if (entry.is_regular_file(ec) && entry.path().extension() == ".json")
 		{
-			languages.push_back(entry.path().stem().string());
+			m_availableLanguages.push_back(entry.path().stem().string());
 		}
 	}
-
-	return languages;
 }
 
 bool i18n::HasKey(std::string_view key) const
 {
-	const std::string lookupKey(key);
-	return m_texts.contains(lookupKey) || m_fallbackTexts.contains(lookupKey);
+	return m_texts.contains(key) || m_fallbackTexts.contains(key);
 }
 
 const std::string& i18n::GetText(std::string_view key) const
 {
 	static const std::string kMissingKey = "[MISSING_KEY]";
-	const std::string lookupKey(key);
 
-	if (const auto it = m_texts.find(lookupKey); it != m_texts.end())
+	if (const auto it = m_texts.find(key); it != m_texts.end())
 	{
 		return it->second;
 	}
 
-	if (const auto fallbackIt = m_fallbackTexts.find(lookupKey); fallbackIt != m_fallbackTexts.end())
+	if (const auto fallbackIt = m_fallbackTexts.find(key); fallbackIt != m_fallbackTexts.end())
 	{
 		return fallbackIt->second;
 	}
 
 	TB_LOG_CORE_WRN("Missing text key: {}.", key);
 	return kMissingKey;
+}
+
+std::size_t i18n::TransparentStringHash::operator()(std::string_view value) const noexcept
+{
+	return std::hash<std::string_view>{}(value);
 }
 
 const std::string& i18n::operator[](std::string_view key) const

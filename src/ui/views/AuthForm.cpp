@@ -13,15 +13,18 @@ namespace tb::ui
 void AuthForm::Render()
 {
 	auto& i18n = GetContext()->i18n;
+	if (m_cachedLanguage != i18n.GetCurrentLanguage())
+	{
+		RefreshLocalizedLabels();
+	}
 
 	ImGuiIO& io = ImGui::GetIO();
 	const ImVec2 centerPos{ io.DisplaySize.x * 0.5f, io.DisplaySize.y * 0.5f };
 	ImGui::SetNextWindowPos(centerPos, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
 	ImGui::SetNextWindowSize({ 440.0f, 0.0f }, ImGuiCond_Always);
 
-	const std::string windowTitle = std::format("{}###{}", i18n.GetText("auth.title"), GetViewGuid());
 	if (!ImGui::Begin(
-		windowTitle.c_str(),
+		m_windowTitle.c_str(),
 		nullptr,
 		ImGuiWindowFlags_NoSavedSettings |
 		ImGuiWindowFlags_NoCollapse |
@@ -48,7 +51,7 @@ void AuthForm::Render()
 		const std::string& currentLang = i18n.GetCurrentLanguage();
 		if (ImGui::BeginCombo("###lang_selector", currentLang.c_str()))
 		{
-			for (const auto& lang : i18n.GetAvailableLanguages())
+			for (const auto& lang : i18n.AvailableLanguages())
 			{
 				const bool isSelected = (lang == currentLang);
 				if (ImGui::Selectable(lang.c_str(), isSelected) && !isSelected)
@@ -70,7 +73,7 @@ void AuthForm::Render()
 	if (ImGui::BeginTabBar("AUTH_TAB_BAR"))
 	{
 		// Sign-In Form Tab
-		if (ImGui::BeginTabItem(std::format("{}###sign_in_tab", i18n.GetText("auth.sign_in.title")).c_str()))
+		if (ImGui::BeginTabItem(m_signInTabTitle.c_str()))
 		{
 			if (m_isSignUpMode)
 			{
@@ -107,7 +110,7 @@ void AuthForm::Render()
 
 			ImGui::Dummy({ 0.0f, 6.0f });
 
-			if (ImGui::Button(std::format("{}###sign_in_submit", i18n.GetText("auth.sign_in.submit")).c_str(), ImVec2(-FLT_MIN, 34.0f)))
+			if (ImGui::Button(m_signInSubmitLabel.c_str(), ImVec2(-FLT_MIN, 34.0f)))
 			{
 				submitTriggered = true;
 			}
@@ -132,7 +135,7 @@ void AuthForm::Render()
 		}
 
 		// Sign-Up Form Tab
-		if (ImGui::BeginTabItem(std::format("{}###sign_up_tab", i18n.GetText("auth.sign_up.title")).c_str()))
+		if (ImGui::BeginTabItem(m_signUpTabTitle.c_str()))
 		{
 			if (!m_isSignUpMode)
 			{
@@ -201,7 +204,7 @@ void AuthForm::Render()
 
 			ImGui::Dummy({ 0.0f, 6.0f });
 
-			if (ImGui::Button(std::format("{}###sign_up_submit", i18n.GetText("auth.sign_up.submit")).c_str(), ImVec2(-FLT_MIN, 34.0f)))
+			if (ImGui::Button(m_signUpSubmitLabel.c_str(), ImVec2(-FLT_MIN, 34.0f)))
 			{
 				submitTriggered = true;
 			}
@@ -245,6 +248,17 @@ void AuthForm::Render()
 	}
 
 	ImGui::End();
+}
+
+void AuthForm::RefreshLocalizedLabels()
+{
+	auto& i18n = GetContext()->i18n;
+	m_cachedLanguage = i18n.GetCurrentLanguage();
+	m_windowTitle = std::format("{}###{}", i18n.GetText("auth.title"), GetViewGuid());
+	m_signInTabTitle = std::format("{}###sign_in_tab", i18n.GetText("auth.sign_in.title"));
+	m_signUpTabTitle = std::format("{}###sign_up_tab", i18n.GetText("auth.sign_up.title"));
+	m_signInSubmitLabel = std::format("{}###sign_in_submit", i18n.GetText("auth.sign_in.submit"));
+	m_signUpSubmitLabel = std::format("{}###sign_up_submit", i18n.GetText("auth.sign_up.submit"));
 }
 
 void AuthForm::Update()
