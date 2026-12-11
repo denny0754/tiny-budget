@@ -6,9 +6,11 @@
 #include "core/models/dto/Book.hpp"
 
 #include <cstdint>
+#include <cstddef>
 #include <functional>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace tb::ui
@@ -58,10 +60,16 @@ private:
 	tb::db::DatabaseWorker& m_dbWorker;
 
 	std::vector<tb::dto::Book> m_books;
+	std::unordered_map<std::string, std::size_t> m_bookIndexByGuid;
 	std::optional<tb::dto::Book> m_selectedBook{ std::nullopt };
 	std::uint64_t m_totalCount{ 0 };
 	std::uint64_t m_generation{ 0 };
-	bool m_isLoading{ false };
+	std::uint64_t m_listRequestGeneration{ 0 };
+	std::uint64_t m_countRequestGeneration{ 0 };
+	std::uint64_t m_selectionRequestGeneration{ 0 };
+	std::uint32_t m_inFlight{ 0 };
+
+	void RebuildBookIndex();
 }; // cl BookStore
 
 } // ns tb::ui

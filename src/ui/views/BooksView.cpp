@@ -41,6 +41,7 @@ void BooksView::Render()
 		//			 error modal popup to inform the user of an "Unknown" error and to report it.
 		//			 For now, we can just log a critical error and close the window.
 		Close();
+		return;
 	}
 
 	switch (bookData->view_mode)
@@ -89,9 +90,13 @@ void BooksView::RenderCreateMode()
 	ImGui::SetNextWindowSizeConstraints(ImVec2(320.0f, 0.0f), ImVec2(FLT_MAX, FLT_MAX));
 
 	auto& i18n = GetContext()->i18n;
-	const std::string windowTitle = std::format("{}###{}", i18n.GetText("book.create.title"), GetViewGuid());
+	if (m_cachedLanguage != i18n.GetCurrentLanguage())
+	{
+		m_cachedLanguage = i18n.GetCurrentLanguage();
+		m_createWindowTitle = std::format("{}###{}", i18n.GetText("book.create.title"), GetViewGuid());
+	}
 
-	if (ImGui::Begin(windowTitle.c_str(), nullptr, ImGuiWindowFlags_NoCollapse))
+	if (ImGui::Begin(m_createWindowTitle.c_str(), nullptr, ImGuiWindowFlags_NoCollapse))
 	{
 		// Name
 		ImGui::TextUnformatted(i18n.GetText("book.create.fields.name").c_str());
@@ -159,10 +164,6 @@ void BooksView::OnBookCreate(const tb::ui::BookStore::BookResult& result)
 	else
 	{
 		TB_LOG_CORE_DBG("Book created succesfully.");
-		//TODO: Push event of type "MakeBookDirty"
-		//		For now, we just do it manually by calling FetchBooks and thus saving all books
-		//		memory. In the future, this needs to be managed by chaching the book.
-		GetContext()->userStore.GetSubStore<tb::ui::BookStore>().FetchBooks();
 		Close();
 	}
 	m_isProcessing = false;
