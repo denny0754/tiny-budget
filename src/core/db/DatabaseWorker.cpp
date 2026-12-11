@@ -67,6 +67,7 @@ void DatabaseWorker::Run(std::stop_token token)
 				{
 					if (m_securitySession)
 					{
+						TB_LOG_CORE_TRC("DatabaseWorker::Run - Handling SystemTask");
 						std::get<InternalTaskData::SystemTaskHandlerRef>(task.handler)(*m_securitySession);
 					}
 					break;
@@ -75,8 +76,15 @@ void DatabaseWorker::Run(std::stop_token token)
 				{
 					if(m_userSession)
 					{
+						TB_LOG_CORE_TRC("DatabaseWorker::Run - Handling UserTask");
 						std::get<InternalTaskData::UserTaskHandlerRef>(task.handler)(*m_userSession);
 					}
+					break;
+				}
+				case InternalTaskType::ControlTask:
+				{
+					TB_LOG_CORE_TRC("DatabaseWorker::Run - Handling ControlTask");
+					std::get<InternalTaskData::ControlTaskHandlerRef>(task.handler)();
 					break;
 				}
 				default:
@@ -93,6 +101,7 @@ void DatabaseWorker::Run(std::stop_token token)
 
 void DatabaseWorker::PostSystemTask(std::function<void(const tb::db::SecuritySession&)> task)
 {
+	TB_LOG_CORE_TRC("DatabaseWorker::PostSystemTask: New task posted.");
 	std::scoped_lock<std::mutex> lock(m_mutex);
 	InternalTaskData data{};
 	data.handler = std::move(task);
@@ -103,6 +112,7 @@ void DatabaseWorker::PostSystemTask(std::function<void(const tb::db::SecuritySes
 
 void DatabaseWorker::PostUserTask(std::function<void(const tb::db::UserSession&)> task)
 {
+	TB_LOG_CORE_TRC("DatabaseWorker::PostUserTask: New task posted.");
 	std::scoped_lock<std::mutex> lock(m_mutex);
 	InternalTaskData data{};
 	data.handler = std::move(task);

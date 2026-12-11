@@ -25,5 +25,16 @@
       "weak_password": "Password must be at least {{min_length}} characters long.",
       "passwords_mismatch": "Passwords do not match."
     }
+  },
+  "book": {
+    "create": {
+      "title": "Create Book",
+      "fields": {
+        "name": "Name",
+        "description": "Description"
+      },
+      "create_action": "Create",
+      "cancel_action": "Cancel"
+    }
   }
 }

@@ -10,13 +10,13 @@ namespace tb::ui
 class UserStore : public tb::ui::GenericStore
 {
 public:
-	explicit UserStore(const tb::db::DatabaseWorker& db_worker);
+	explicit UserStore(tb::db::DatabaseWorker& db_worker);
 
 protected:
 	void ResetStore() override;
 
 private:
-	const tb::db::DatabaseWorker& m_dbWorker;
+	tb::db::DatabaseWorker& m_dbWorker;
 }; // cl UserStore
 
 } // ns tb::ui

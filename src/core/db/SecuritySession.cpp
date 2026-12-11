@@ -16,7 +16,7 @@ int SecuritySession::ApplyMigrations(int currentVersion)
 	{
 		Session()->createTables();
 	}
-	return ++currentVersion;
+	return tb::dbo::LATEST_SECURITY_SCHEMA_VERSION;
 }
 
 } // ns tb::db

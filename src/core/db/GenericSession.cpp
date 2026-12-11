@@ -64,13 +64,14 @@ void GenericSession::Migrate()
 
 	if (targetVersion < currentVersion)
 	{
-		throw Wt::Dbo::Exception(
-			std::format(
-				"Database schema version ({}) is newer than application schema version ({}).",
-				currentVersion,
-				targetVersion
-			)
-		);
+		TB_LOG_CORE_CRT("Database schema version ({}) is newer than application schema version ({}).", currentVersion, targetVersion);
+		//throw Wt::Dbo::Exception(
+		//	std::format(
+		//		"Database schema version ({}) is newer than application schema version ({}).",
+		//		currentVersion,
+		//		targetVersion
+		//	)
+		//);
 	}
 
 	if (targetVersion > currentVersion)

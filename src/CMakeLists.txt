@@ -27,12 +27,13 @@ add_library(tb-core-lib STATIC
 	"ui/stores/AuthStore.cpp"
 	"ui/ViewManager.cpp"
 	"ui/views/AuthForm.cpp"
+	"ui/views/SideMenu.cpp"
 
 	"events/Dispatcher.cpp"
 
 	"utils/i18n.cpp"
 	"utils/Logger.cpp"
-)
+ "core/db/repo/BookRepository.cpp" "ui/stores/BookStore.cpp" "ui/views/BooksView.cpp")
 
 tb_configure_migration_seeds(tb-core-lib)
 

@@ -3,7 +3,12 @@
 #include "events/PushView.hpp"
 #include "events/SignedIn.hpp"
 #include "ui/views/AuthForm.hpp"
+#include "ui/views/SideMenu.hpp"
 #include "utils/Logger.hpp"
+
+#ifndef NDEBUG
+#include "ui/stores/AuthStore.hpp"
+#endif
 
 #include <thread>
 #include <chrono>
@@ -89,8 +94,22 @@ Application::~Application()
 
 void Application::BootstrapInitialView()
 {
+#ifndef NDEBUG
+	m_sysStore->GetSubStore<tb::ui::AuthStore>().SignIn(
+		{
+			"demo",
+			"demo"
+		}, [this](const tb::ui::AuthStore::SignInResult& result){
+			TB_LOG_CORE_DBG("User signed-in succesfully.");
+			m_eventDispatcher->Push<tb::events::SignedIn>(
+				result.data.guid
+			);
+		}
+	);
+#else
 	TB_LOG_CORE_INF("Bootstrapping initial access views.");
 	TB_CREATE_PUSH_VIEW_EVENT_CMD(m_eventDispatcher, tb::ui::AuthForm, nullptr);
+#endif
 }
 
 void Application::OnSignedIn(const tb::events::SignedIn& event)
@@ -99,6 +118,7 @@ void Application::OnSignedIn(const tb::events::SignedIn& event)
 	//			give the initialization session the UUID of the user and the hex-key to decrypt
 	//			the database(currently not being handled).
 	m_dbWorker->InitializeUserSession(std::format("./data/{}.db", event.GetIdentityGuid()), "");
+	TB_CREATE_PUSH_VIEW_EVENT_CMD(m_eventDispatcher, tb::ui::SideMenu, nullptr);
 	event.Handled = true;
 }
 

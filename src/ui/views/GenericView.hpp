@@ -3,6 +3,7 @@
 
 #include "ui/ViewContext.hpp"
 #include "ui/ViewData.hpp"
+#include "utils/Logger.hpp"
 
 #include <boost/uuid/uuid.hpp>
 #include <boost/uuid/uuid_generators.hpp>
@@ -53,6 +54,21 @@ public:
 	const std::unique_ptr<tb::ui::ViewData>& GetData() const noexcept
 	{
 		return m_viewData;
+	}
+
+	template<class VDClass>
+	VDClass* GetData() const noexcept
+	{
+		try
+		{
+			return dynamic_cast<VDClass*>(m_viewData.get());
+		}
+		catch (const std::runtime_error& e)
+		{
+			TB_LOG_CORE_CRT("An error occured while trying to parse View Data.");
+			TB_LOG_CORE_CRT("Detailed Error: {}", e.what());
+			return nullptr;
+		}
 	}
 
 	const std::string& GetViewGuid() const

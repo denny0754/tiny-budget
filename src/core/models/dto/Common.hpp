@@ -22,6 +22,13 @@ struct DataResult
  * @brief Used for operations that do
  *        not output a result.
  */
+template<>
+struct DataResult<void>
+{
+	bool error{ false };
+	std::string error_message{};
+}; // st DataResult<void>
+
 using EmptyDataResult = DataResult<void>;
 
 template<class DataObject>

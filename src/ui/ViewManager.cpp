@@ -99,6 +99,14 @@ void ViewManager::PollEvents()
 
 void ViewManager::Update()
 {
+	std::erase_if(m_globalViews, [](const std::unique_ptr<tb::ui::GenericView>& view) {
+		return view->ShouldClose();
+	});
+	std::erase_if(m_userViews, [](const std::unique_ptr<tb::ui::GenericView>& view) {
+		return view->ShouldClose();
+	});
+
+
 	//NOTE: Update methods are not currently being used and are not forseen to be
 	//		actually used in the future. This is mostly because logic is already being
 	//		applied inside ::Render() methods.
