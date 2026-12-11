@@ -2,6 +2,7 @@
 #define TB_CORE_MODELS_DTO_COMMON_HPP
 
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -31,12 +32,20 @@ struct DataResult<void>
 
 using EmptyDataResult = DataResult<void>;
 
+struct BookCursor
+{
+	std::string created_on;
+	std::string guid;
+};
+
 template<class DataObject>
 struct SlicedDataResult
 {
 	std::vector<DataObject> data{};
 
 	std::uint32_t offset{ 0 };
+
+	std::optional<BookCursor> next_cursor{};
 
 	bool error{ false };
 

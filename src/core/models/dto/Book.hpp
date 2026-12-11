@@ -5,6 +5,7 @@
 
 #include <chrono>
 #include <cstdint>
+#include <optional>
 #include <string>
 
 namespace tb::dto
@@ -41,11 +42,14 @@ struct UpdateBookCommand
 
 struct QueryBookCommand
 {
+	// Deprecated compatibility for existing callers; new callers should use cursor.
 	std::uint32_t offset{ 0 };
 
 	std::uint32_t limit{ 50 };
 
 	std::string search_term{};
+
+	std::optional<BookCursor> cursor{};
 }; // st BookQuery
 
 } // ns tb::dto

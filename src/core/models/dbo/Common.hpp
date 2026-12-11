@@ -76,8 +76,8 @@ protected:
 }; // cl BaseObject
 
 
-constexpr static int LATEST_USER_SCHEMA_VERSION = 1;
-constexpr static int LATEST_SECURITY_SCHEMA_VERSION = 1;
+constexpr static int LATEST_USER_SCHEMA_VERSION = 2;
+constexpr static int LATEST_SECURITY_SCHEMA_VERSION = 2;
 
 } // ns tb::dbo
 

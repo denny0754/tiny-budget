@@ -3,6 +3,8 @@
 #include "utils/Logger.hpp"
 
 #include <format>
+#include <algorithm>
+#include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -12,6 +14,25 @@
 
 namespace tb::db
 {
+namespace
+{
+
+std::string EscapeLikePrefix(const std::string& value)
+{
+	std::string escaped;
+	escaped.reserve(value.size());
+	for (const char character : value)
+	{
+		if (character == '\\' || character == '%' || character == '_')
+		{
+			escaped.push_back('\\');
+		}
+		escaped.push_back(character);
+	}
+	return escaped;
+}
+
+} // namespace
 
 BookRepository::BookRepository(const std::shared_ptr<Wt::Dbo::Session>& session)
 	: tb::db::Repository(session)
@@ -269,12 +290,13 @@ tb::dto::SlicedDataResult<tb::dto::Book> BookRepository::GetMany(const tb::dto::
 	bool error{ false };
 	std::string errorMsg{};
 	tb::dto::SlicedDataResult<tb::dto::Book> result{};
-	result.offset = query.offset;
+	result.offset = query.cursor ? 0 : query.offset;
 
 	TB_LOG_CORE_TRC(
-		"BookRepository::GetMany - Fetching books (offset: {}, limit: {}, search: '{}').",
+		"BookRepository::GetMany - Fetching books (offset: {}, limit: {}, cursor: {}, search: '{}').",
 		query.offset,
 		query.limit,
+		query.cursor.has_value(),
 		query.search_term
 	);
 
@@ -284,23 +306,52 @@ tb::dto::SlicedDataResult<tb::dto::Book> BookRepository::GetMany(const tb::dto::
 		Wt::Dbo::Transaction trx{ *dbSession };
 
 		auto findQuery = dbSession->find<tb::dbo::Book>();
+		std::string conditions;
 		if (!query.search_term.empty())
 		{
-			const std::string pattern = "%" + query.search_term + "%";
-			findQuery.where("name LIKE ? OR description LIKE ?")
-				.bind(pattern)
-				.bind(pattern);
+			conditions = "(name LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\')";
+		}
+		if (query.cursor)
+		{
+			if (!conditions.empty())
+			{
+				conditions += " AND ";
+			}
+			conditions += "(created_on < ? OR (created_on = ? AND guid < ?))";
+		}
+		if (!conditions.empty())
+		{
+			findQuery.where(conditions);
+			if (!query.search_term.empty())
+			{
+				const std::string pattern = EscapeLikePrefix(query.search_term) + "%";
+				findQuery.bind(pattern).bind(pattern);
+			}
+			if (query.cursor)
+			{
+				findQuery.bind(query.cursor->created_on)
+					.bind(query.cursor->created_on)
+					.bind(query.cursor->guid);
+			}
 		}
 
+		const int pageLimit = static_cast<int>(std::min<std::uint32_t>(
+			query.limit,
+			static_cast<std::uint32_t>(std::numeric_limits<int>::max() - 1)));
 		auto books = findQuery
-			.orderBy("created_on DESC")
-			.limit(static_cast<int>(query.limit))
-			.offset(static_cast<int>(query.offset))
+			.orderBy("created_on DESC, guid DESC")
+			.limit(pageLimit + 1)
+			.offset(query.cursor ? 0 : static_cast<int>(std::min<std::uint32_t>(
+				query.offset,
+				static_cast<std::uint32_t>(std::numeric_limits<int>::max()))))
 			.resultList();
 
-		result.data.reserve(books.size());
-		for (const auto& bookPtr : books)
+		const bool hasMore = books.size() > static_cast<std::size_t>(pageLimit);
+		const auto visibleCount = std::min(books.size(), static_cast<std::size_t>(pageLimit));
+		result.data.reserve(visibleCount);
+		for (std::size_t index = 0; index < visibleCount; ++index)
 		{
+			const auto& bookPtr = books[index];
 			tb::dto::Book dto{};
 			dto.guid = bookPtr->GetId();
 			dto.name = bookPtr->GetName();
@@ -308,6 +359,18 @@ tb::dto::SlicedDataResult<tb::dto::Book> BookRepository::GetMany(const tb::dto::
 			dto.created_on = bookPtr->GetCreatedOn().toTimePoint();
 			dto.updated_on = bookPtr->GetUpdatedOn().toTimePoint();
 			result.data.push_back(std::move(dto));
+		}
+
+		if (hasMore && !result.data.empty())
+		{
+			const auto& lastBook = result.data.back();
+			tb::dto::BookCursor nextCursor{};
+			nextCursor.guid = lastBook.guid;
+			nextCursor.created_on = dbSession->query<std::string>(
+				"SELECT created_on FROM book WHERE guid = ?")
+				.bind(nextCursor.guid)
+				.resultValue();
+			result.next_cursor = std::move(nextCursor);
 		}
 
 		trx.commit();
@@ -329,6 +392,7 @@ tb::dto::SlicedDataResult<tb::dto::Book> BookRepository::GetMany(const tb::dto::
 	if (error)
 	{
 		result.data.clear();
+		result.next_cursor.reset();
 		result.error = error;
 		result.error_message = errorMsg;
 	}
@@ -349,7 +413,7 @@ tb::dto::DataCountResult BookRepository::Count() const
 		auto dbSession = Session();
 		Wt::Dbo::Transaction trx{ *dbSession };
 
-		const int total = dbSession->query<int>("SELECT COUNT(*) FROM book");
+		const std::int64_t total = dbSession->query<std::int64_t>("SELECT COUNT(*) FROM book");
 		result.count = static_cast<std::uint64_t>(total);
 
 		trx.commit();

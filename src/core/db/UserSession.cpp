@@ -28,6 +28,18 @@ int UserSession::ApplyMigrations(int currentVersion)
 	{
 		return currentVersion;
 	}
+	if (currentVersion < 2)
+	{
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_book_created_on_guid ON book(created_on DESC, guid DESC)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_book_guid ON book(guid)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_book_name_nocase ON book(name COLLATE NOCASE)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_book_description_nocase ON book(description COLLATE NOCASE)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_account_book_id ON account(book_id)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_partner_book_id ON partner(book_id)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_product_book_id ON product(book_id)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_transaction_book_id ON \"transaction\"(book_id)");
+		Session()->execute("CREATE INDEX IF NOT EXISTS idx_transaction_item_book_id ON transaction_item(book_id)");
+	}
 	return tb::dbo::LATEST_USER_SCHEMA_VERSION;
 }
 
