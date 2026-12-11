@@ -2,6 +2,7 @@ find_package(GTest CONFIG REQUIRED)
 
 add_executable(tb-tests
     "db/DatabaseSessionTest.cpp"
+    "db/DatabaseWorkerTest.cpp"
     "test_main.cpp"
 )
 

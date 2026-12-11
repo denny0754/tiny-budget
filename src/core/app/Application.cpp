@@ -117,8 +117,19 @@ void Application::OnSignedIn(const tb::events::SignedIn& event)
 	//OPTIMIZE: DatabaseWorker should manage the WHERE files are stored. Here, we should just
 	//			give the initialization session the UUID of the user and the hex-key to decrypt
 	//			the database(currently not being handled).
-	m_dbWorker->InitializeUserSession(std::format("./data/{}.db", event.GetIdentityGuid()), "");
-	TB_CREATE_PUSH_VIEW_EVENT_CMD(m_eventDispatcher, tb::ui::SideMenu, nullptr);
+	m_dbWorker->InitializeUserSession(
+		std::format("./data/{}.db", event.GetIdentityGuid()),
+		"",
+		[this](bool ready) {
+			if (ready)
+			{
+				TB_CREATE_PUSH_VIEW_EVENT_CMD(m_eventDispatcher, tb::ui::SideMenu, nullptr);
+			}
+			else
+			{
+				TB_LOG_CORE_ERR("User database session failed to initialize.");
+			}
+		});
 	event.Handled = true;
 }
 
