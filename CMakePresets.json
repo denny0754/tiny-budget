@@ -7,6 +7,9 @@
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
       "installDir": "${sourceDir}/out/install/${presetName}",
+      "environment": {
+        "VCPKG_MAX_CONCURRENCY": "16"
+      },
       "cacheVariables": {
         "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
         "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
@@ -18,7 +21,9 @@
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_C_COMPILER": "cl.exe",
-        "CMAKE_CXX_COMPILER": "cl.exe"
+        "CMAKE_CXX_COMPILER": "cl.exe",
+        "CMAKE_CXX_FLAGS": "/MP",
+        "CMAKE_C_FLAGS": "/MP"
       },
       "condition": {
         "type": "equals",
@@ -95,19 +100,28 @@
   ],
   "buildPresets": [
     {
+      "name": "build-base",
+      "hidden": true,
+      "jobs": 16
+    },
+    {
       "name": "x64-debug",
+      "inherits": "build-base",
       "configurePreset": "x64-debug"
     },
     {
       "name": "x64-release",
+      "inherits": "build-base",
       "configurePreset": "x64-release"
     },
     {
       "name": "unix-debug",
+      "inherits": "build-base",
       "configurePreset": "unix-debug"
     },
     {
       "name": "unix-release",
+      "inherits": "build-base",
       "configurePreset": "unix-release"
     }
   ]
