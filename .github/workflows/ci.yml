@@ -62,5 +62,5 @@ jobs:
 
       - name: Static analysis (clang-tidy)
         run: >
-          find tb -name '*.cpp' -print0 |
+          find src -name '*.cpp' -print0 |
           xargs -0 clang-tidy -p out/build/unix-debug --header-filter='^.*/include/.*'
