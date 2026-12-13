@@ -8,7 +8,7 @@
 #include "events/Dispatcher.hpp"
 #include "events/PushView.hpp"
 
-#include <glfw/glfw3.h>
+#include <GLFW/glfw3.h>
 
 #include <memory>
 #include <vector>
