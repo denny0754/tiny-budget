@@ -11,7 +11,11 @@
     {
       "name": "imgui",
       "version>=": "1.92.9",
-      "features": [ "glfw-binding", "opengl3-binding", "docking-experimental" ]
+      "features": [
+        "glfw-binding",
+        "opengl3-binding",
+        "docking-experimental"
+      ]
     },
     {
       "name": "nlohmann-json",
@@ -20,7 +24,10 @@
     {
       "name": "wt",
       "version>=": "4.13.4",
-      "features": [ "dbo", "sqlite3" ]
+      "features": [
+        "dbo",
+        "sqlite3"
+      ]
     },
     "boost-uuid",
     "libsodium",
