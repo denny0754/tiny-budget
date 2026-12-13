@@ -155,8 +155,8 @@ void BooksView::Render()
 	{
 	case tb::ui::BookViewMode::List:
 	visibleTitle = Tr("books.window.list", "Books");
-	initialSize = ImVec2(860.0f, 540.0f);
-	minSize = ImVec2(620.0f, 340.0f);
+	initialSize = ImVec2(920.0f, 540.0f);
+	minSize = ImVec2(680.0f, 340.0f);
 	break;
 	case tb::ui::BookViewMode::View:
 	visibleTitle = m_book.has_value()
@@ -213,6 +213,8 @@ void BooksView::Render()
 
 void BooksView::RenderListMode()
 {
+	auto& store = GetBookStore();
+
 	if (ImGui::Button(std::format("{}##create_book", Tr("books.action.create", "Create")).c_str()))
 	{
 		TB_CREATE_PUSH_VIEW_EVENT_CMD(
@@ -280,11 +282,13 @@ void BooksView::RenderListMode()
 		ImGui::TableSetupColumn(Tr("books.field.name", "Name").c_str(), ImGuiTableColumnFlags_WidthStretch, 0.28f);
 		ImGui::TableSetupColumn(Tr("books.field.description", "Description").c_str(), ImGuiTableColumnFlags_WidthStretch, 0.37f);
 		ImGui::TableSetupColumn(Tr("books.field.updated_on", "Updated On").c_str(), ImGuiTableColumnFlags_WidthFixed, 130.0f);
-		ImGui::TableSetupColumn(Tr("common.actions", "Actions").c_str(), ImGuiTableColumnFlags_WidthFixed, 165.0f);
+		ImGui::TableSetupColumn(Tr("common.actions", "Actions").c_str(), ImGuiTableColumnFlags_WidthFixed, 230.0f);
 		ImGui::TableHeadersRow();
 
 		for (const auto& book : m_books)
 		{
+			const bool isActive = store.IsActiveBook(book.guid);
+
 			ImGui::TableNextRow();
 			// Scope ImGui IDs per book GUID so row action buttons do not collide across rows.
 			ImGui::PushID(book.guid.c_str());
@@ -300,6 +304,29 @@ void BooksView::RenderListMode()
 			ImGui::TextUnformatted(updatedStr.c_str());
 
 			ImGui::TableSetColumnIndex(3);
+			if (isActive)
+			{
+				const float radius = 5.0f;
+				const float diameter = radius * 2.0f;
+				const float rowHeight = ImGui::GetFrameHeight();
+				const ImVec2 cursorPos = ImGui::GetCursorScreenPos();
+				const ImVec2 circleCenter(cursorPos.x + radius, cursorPos.y + rowHeight * 0.5f);
+
+				ImGui::GetWindowDrawList()->AddCircleFilled(circleCenter, radius, IM_COL32(46, 204, 113, 255));
+				ImGui::Dummy(ImVec2(diameter, rowHeight));
+				ImGui::SameLine(0.0f, 4.0f);
+				ImGui::AlignTextToFramePadding();
+				ImGui::TextUnformatted(Tr("books.status.active", "Active").c_str());
+			}
+			else
+			{
+				if (ImGui::SmallButton(Tr("books.action.open", "Open").c_str()))
+				{
+					store.SetActiveBook(book);
+				}
+			}
+
+			ImGui::SameLine();
 			if (ImGui::SmallButton(Tr("common.view", "View").c_str()))
 			{
 				TB_CREATE_PUSH_VIEW_EVENT_CMD(
@@ -367,7 +394,7 @@ void BooksView::RenderListMode()
 		{
 			m_isDeleting = true;
 			const std::string targetGuid = m_pendingDeleteGuid;
-			GetBookStore().DeleteBook(
+			store.DeleteBook(
 				targetGuid,
 				[this, alive = m_alive](const tb::ui::BookStore::DeleteBookResult& result) {
 					if (!*alive)
@@ -408,7 +435,6 @@ void BooksView::RenderListMode()
 
 	// Pagination footer
 	ImGui::Separator();
-	auto& store = GetBookStore();
 	// BookStore's total count reflects unfiltered rows when a search filter is active.
 	const bool hasExactTotal = m_activeSearchTerm.empty() && store.HasTotalCount();
 	const std::uint32_t totalPages = hasExactTotal ? std::max<std::uint32_t>(1, store.GetTotalPages(m_pageSize)) : 0;

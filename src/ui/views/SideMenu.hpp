@@ -3,6 +3,9 @@
 
 #include "ui/views/GenericView.hpp"
 
+#include <string>
+#include <string_view>
+
 namespace tb::ui
 {
 class SideMenu : public tb::ui::GenericView
@@ -18,6 +21,11 @@ public:
 	void Update() override;
 
 	tb::ui::LayerType GetLayerType() override;
+
+private:
+	void RenderActiveBookCard();
+
+	std::string Tr(std::string_view key, std::string_view fallback) const;
 }; // cl SideMenu
 
 } // ns tb::ui

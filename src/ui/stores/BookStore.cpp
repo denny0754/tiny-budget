@@ -131,6 +131,31 @@ void BookStore::GetBook(const std::string& guid, BookCallback<BookResult> callba
 	);
 }
 
+void BookStore::SetActiveBook(const tb::dto::Book& book)
+{
+	m_activeBook = book;
+}
+
+void BookStore::ClearActiveBook() noexcept
+{
+	m_activeBook.reset();
+}
+
+const std::optional<tb::dto::Book>& BookStore::GetActiveBook() const noexcept
+{
+	return m_activeBook;
+}
+
+bool BookStore::HasActiveBook() const noexcept
+{
+	return m_activeBook.has_value();
+}
+
+bool BookStore::IsActiveBook(const std::string& guid) const noexcept
+{
+	return m_activeBook.has_value() && m_activeBook->guid == guid;
+}
+
 void BookStore::GetPage(
 	std::uint32_t page_index,
 	std::uint32_t page_size,
@@ -304,6 +329,11 @@ void BookStore::OnBookCreated(const tb::dto::Book& book)
 
 void BookStore::OnBookUpdated(const tb::dto::Book& book)
 {
+	if (m_activeBook.has_value() && m_activeBook->guid == book.guid)
+	{
+		m_activeBook = book;
+	}
+
 	for (auto& [offset, cached] : m_cachedBooks)
 	{
 		if (cached.guid == book.guid)
@@ -316,6 +346,11 @@ void BookStore::OnBookUpdated(const tb::dto::Book& book)
 
 void BookStore::OnBookDeleted(const std::string& guid)
 {
+	if (m_activeBook.has_value() && m_activeBook->guid == guid)
+	{
+		m_activeBook.reset();
+	}
+
 	std::optional<std::uint32_t> deletedOffset;
 	for (const auto& [offset, cached] : m_cachedBooks)
 	{
@@ -395,6 +430,7 @@ void BookStore::ResetStore()
 	ClearTasks();
 	InvalidateCache();
 	m_activeSearchTerm.clear();
+	m_activeBook.reset();
 	TB_LOG_CORE_INF("BookStore::ResetStore - Store reset");
 }
 

@@ -34,6 +34,13 @@ public:
 	void DeleteBook(const std::string& guid, BookCallback<DeleteBookResult> callback);
 	void GetBook(const std::string& guid, BookCallback<BookResult> callback);
 
+	// Active Book State
+	void SetActiveBook(const tb::dto::Book& book);
+	void ClearActiveBook() noexcept;
+	[[nodiscard]] const std::optional<tb::dto::Book>& GetActiveBook() const noexcept;
+	[[nodiscard]] bool HasActiveBook() const noexcept;
+	[[nodiscard]] bool IsActiveBook(const std::string& guid) const noexcept;
+
 	// Lazy-loaded Pagination & Cache Control
 	void GetPage(
 		std::uint32_t page_index,
@@ -65,6 +72,7 @@ private:
 
 	tb::db::DatabaseWorker& m_dbWorker;
 
+	std::optional<tb::dto::Book> m_activeBook;
 	std::unordered_map<std::uint32_t, tb::dto::Book> m_cachedBooks;
 	std::optional<std::uint64_t> m_totalCount;
 	std::string m_activeSearchTerm;
