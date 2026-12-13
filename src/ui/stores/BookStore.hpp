@@ -9,6 +9,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace tb::ui
@@ -27,41 +28,48 @@ public:
 
 	explicit BookStore(tb::db::DatabaseWorker& db_worker);
 
-	void CreateBook(tb::dto::CreateBookCommand data, BookCallback<BookResult> callback = nullptr);
+	// CRUD Operations
+	void CreateBook(const tb::dto::CreateBookCommand& book_data, BookCallback<BookResult> callback);
+	void UpdateBook(const tb::dto::UpdateBookCommand& book_data, BookCallback<BookResult> callback);
+	void DeleteBook(const std::string& guid, BookCallback<DeleteBookResult> callback);
+	void GetBook(const std::string& guid, BookCallback<BookResult> callback);
 
-	void UpdateBook(tb::dto::UpdateBookCommand data, BookCallback<BookResult> callback = nullptr);
+	// Lazy-loaded Pagination & Cache Control
+	void GetPage(
+		std::uint32_t page_index,
+		std::uint32_t page_size,
+		BookCallback<BookListResult> callback,
+		const std::string& search_term = {},
+		bool force_refresh = false
+	);
 
-	void DeleteBook(std::string guid, BookCallback<DeleteBookResult> callback = nullptr);
-
-	void FetchBook(std::string guid, BookCallback<BookResult> callback = nullptr);
-
-	void FetchBooks(tb::dto::QueryBookCommand query = {}, BookCallback<BookListResult> callback = nullptr);
-
-	void FetchCount(BookCallback<BookCountResult> callback = nullptr);
-
-	void SelectBook(const tb::dto::Book& book);
-
-	void ClearSelectedBook() noexcept;
-
-	[[nodiscard]] const std::vector<tb::dto::Book>& GetBooks() const noexcept;
-
-	[[nodiscard]] const std::optional<tb::dto::Book>& GetSelectedBook() const noexcept;
+	void Refresh(BookCallback<DeleteBookResult> callback = nullptr);
+	void InvalidateCache();
 
 	[[nodiscard]] std::uint64_t GetTotalCount() const noexcept;
-
-	[[nodiscard]] bool IsLoading() const noexcept;
+	[[nodiscard]] std::uint32_t GetTotalPages(std::uint32_t page_size) const noexcept;
+	[[nodiscard]] bool HasTotalCount() const noexcept;
 
 protected:
 	void ResetStore() override;
 
 private:
+	void OnBookCreated(const tb::dto::Book& book);
+	void OnBookUpdated(const tb::dto::Book& book);
+	void OnBookDeleted(const std::string& guid);
+
+	[[nodiscard]] std::optional<std::vector<tb::dto::Book>> TryBuildPageFromCache(
+		std::uint32_t offset,
+		std::uint32_t page_size
+	) const;
+
 	tb::db::DatabaseWorker& m_dbWorker;
 
-	std::vector<tb::dto::Book> m_books;
-	std::optional<tb::dto::Book> m_selectedBook{ std::nullopt };
-	std::uint64_t m_totalCount{ 0 };
+	std::unordered_map<std::uint32_t, tb::dto::Book> m_cachedBooks;
+	std::optional<std::uint64_t> m_totalCount;
+	std::string m_activeSearchTerm;
 	std::uint64_t m_generation{ 0 };
-	bool m_isLoading{ false };
+
 }; // cl BookStore
 
 } // ns tb::ui

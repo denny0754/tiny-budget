@@ -26,6 +26,12 @@
       "passwords_mismatch": "Passwords do not match."
     }
   },
+  "common": {
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    }
+  },
   "book": {
     "create": {
       "title": "Create Book",
@@ -35,6 +41,24 @@
       },
       "create_action": "Create",
       "cancel_action": "Cancel"
+    },
+    "list": {
+      "title": "Books",
+      "columns": {
+        "guid": "GUID",
+        "name": "Name",
+        "description": "Description",
+        "created_on": "Created On",
+        "updated_on": "Updated On",
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "actions": {
+        "view": "View",
+        "edit": "Edit",
+        "delete": "Delete"
+      }
     }
   }
 }

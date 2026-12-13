@@ -19,7 +19,7 @@ SideMenu::SideMenu(
         std::move(view_data)
     )
 {
-    GetContext()->userStore.GetSubStore<tb::ui::BookStore>().FetchBooks();
+    GetContext()->userStore.GetSubStore<tb::ui::BookStore>();
 }
 
 void SideMenu::Render()
