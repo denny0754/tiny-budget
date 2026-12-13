@@ -27,6 +27,7 @@ jobs:
             tar \
             pkg-config \
             autoconf \
+            autoconf-archive \
             automake \
             libtool \
             m4 \
