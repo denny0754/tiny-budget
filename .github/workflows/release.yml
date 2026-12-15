@@ -21,12 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.publish.outputs.version }}
+      target_sha: ${{ steps.publish.outputs.target_sha }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Bump version and publish GitHub Release
+      - name: Bump version and create draft GitHub Release
         id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -36,7 +37,7 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             NEW_VERSION="${INPUT_VERSION#v}"
-            TARGET_REF="main"
+            TARGET_REF="origin/main"
           else
             LABELS=$(jq -r '.pull_request.labels[].name' "$GITHUB_EVENT_PATH")
             BUMP=$(echo "$LABELS" | grep -E '^(major|minor|patch)$' | head -n 1 | tr -d '[:space:]')
@@ -60,23 +61,27 @@ jobs:
             TARGET_REF="$MERGE_SHA"
           fi
 
+          TARGET_SHA=$(git rev-parse "$TARGET_REF")
           CHANGELOG_FILE="docs/change-logs/${NEW_VERSION}.md"
 
           if gh release view "v${NEW_VERSION}" >/dev/null 2>&1; then
             echo "Release v${NEW_VERSION} already exists; proceeding to build and upload bundles."
           elif [ -f "$CHANGELOG_FILE" ]; then
             gh release create "v${NEW_VERSION}" \
-              --target "$TARGET_REF" \
+              --draft \
+              --target "$TARGET_SHA" \
               --title "v${NEW_VERSION}" \
               --notes-file "$CHANGELOG_FILE"
           else
             gh release create "v${NEW_VERSION}" \
-              --target "$TARGET_REF" \
+              --draft \
+              --target "$TARGET_SHA" \
               --title "v${NEW_VERSION}" \
               --generate-notes
           fi
 
           echo "version=${NEW_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "target_sha=${TARGET_SHA}" >> "$GITHUB_OUTPUT"
 
   build-and-package:
     needs: release
@@ -94,16 +99,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: "v${{ needs.release.outputs.version }}"
+          ref: ${{ needs.release.outputs.target_sha }}
 
       - name: Install Linux build dependencies
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential curl zip unzip tar pkg-config \
-            libgl1-mesa-dev libx11-dev libxrandr-dev libxinerama-dev \
-            libxcursor-dev libxi-dev libwayland-dev libxkbcommon-dev
+            build-essential ninja-build curl zip unzip tar pkg-config \
+            autoconf autoconf-archive automake libtool \
+            gperf bison flex gettext python3-jinja2 python3-packaging \
+            libgl1-mesa-dev libglu1-mesa-dev \
+            libx11-dev libx11-xcb-dev libxcb-render0-dev libxcb-shm0-dev libxcb-util-dev \
+            libxext-dev libxfixes-dev libxrender-dev libxrandr-dev \
+            libxinerama-dev libxcursor-dev libxi-dev libxtst-dev \
+            libwayland-dev libxkbcommon-dev
+
+      - name: Disable Windows Defender real-time scanning
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Set-MpPreference -DisableRealtimeMonitoring $true
 
       - name: Cache vcpkg binary archives (Linux)
         if: runner.os == 'Linux'
@@ -125,17 +140,26 @@ jobs:
 
       - name: Configure and Build (Linux)
         if: runner.os == 'Linux'
+        env:
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}/vcpkg-archives
         run: |
+          mkdir -p ~/.cache/vcpkg/archives
+          export VCPKG_DEFAULT_BINARY_CACHE="$HOME/.cache/vcpkg/archives"
           cmake -B build \
+            -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
-          cmake --build build --config Release --parallel
+          cmake --build build --parallel
 
       - name: Configure and Build (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
+          $cacheDir = "$HOME\AppData\Local\vcpkg\archives"
+          New-Item -ItemType Directory -Force -Path $cacheDir | Out-Null
+          $env:VCPKG_DEFAULT_BINARY_CACHE = $cacheDir
           cmake -B build `
+            -DCMAKE_CXX_FLAGS="/MP" `
             -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
           cmake --build build --config Release --parallel
 
@@ -168,3 +192,14 @@ jobs:
           VERSION: ${{ needs.release.outputs.version }}
         run: |
           gh release upload "v${VERSION}" "${ASSET_NAME}" --clobber
+
+  publish-release:
+    needs: [release, build-and-package]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.release.outputs.version }}
+        run: |
+          gh release edit "v${VERSION}" --draft=false
