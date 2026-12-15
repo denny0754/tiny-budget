@@ -82,12 +82,18 @@ target_link_libraries(
 	unofficial-sodium::sodium
 )
 
+if(UNIX AND NOT APPLE)
+	find_package(PkgConfig REQUIRED)
+	pkg_check_modules(WT_STATIC_DEPS REQUIRED pangoft2 fontconfig freetype2 gio-2.0)
+	target_link_libraries(tb-core-lib PUBLIC ${WT_STATIC_DEPS_STATIC_LDFLAGS})
+endif()
+
 # Application executable
 add_executable(
 	tb-app
 	# Entry Point
 	"main.cpp"
- "ui/views/SettingsView.cpp")
+)
 
 set_target_properties(tb-app PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
