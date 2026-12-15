@@ -22,7 +22,7 @@ ViewManager::ViewManager(
 {
 	glfwSetErrorCallback([](int error_code, const char* description) {
 		TB_LOG_CORE_CRT("GLFW encountered an error:\nDetails:\n\tError Code: {}\n\tDescription: {}", error_code, description);
-	});
+		});
 	if (!glfwInit())
 	{
 		TB_LOG_CORE_CRT("GLFW failed to initialize.");
@@ -72,11 +72,14 @@ ViewManager::ViewManager(
 		glfwSetWindowCloseCallback(m_nativeWindow, [](GLFWwindow* window) {
 			auto manager = static_cast<tb::ui::ViewManager*>(glfwGetWindowUserPointer(window));
 			manager->Close();
-		});
+			});
 
 		m_eventDispatcher.RegisterListener<tb::events::PushView>(
 			TB_BIND_LISTENER(OnPushView)
 		);
+
+		m_themeManager = std::make_unique<tb::ui::ThemeManager>();
+		m_themeManager->LoadThemes();
 
 		TB_LOG_CORE_INF("Window context initialized succesfully. Details:\n\tWindow Size: {}x{}\n\tVSYNC: {}", window_context.width, window_context.height, "Yes");
 	}
@@ -101,10 +104,10 @@ void ViewManager::Update()
 {
 	std::erase_if(m_globalViews, [](const std::unique_ptr<tb::ui::GenericView>& view) {
 		return view->ShouldClose();
-	});
+		});
 	std::erase_if(m_userViews, [](const std::unique_ptr<tb::ui::GenericView>& view) {
 		return view->ShouldClose();
-	});
+		});
 
 
 	//NOTE: Update methods are not currently being used and are not forseen to be
@@ -131,6 +134,9 @@ void ViewManager::Render()
 	ImGui_ImplGlfw_NewFrame();
 	ImGui::NewFrame();
 
+	// Push global theme
+	m_themeManager->ApplyGlobalStyle();
+
 	for (const auto& view : m_globalViews)
 	{
 		view->Render();
@@ -140,6 +146,8 @@ void ViewManager::Render()
 	{
 		view->Render();
 	}
+
+	//ImGui::ShowMetricsWindow();
 
 	ImGui::Render();
 	int displayWidth{ 0 };
@@ -175,28 +183,29 @@ void ViewManager::OnPushView(const tb::events::PushView& event)
 		std::move(scopedDispatcher),
 		m_systemStore,
 		m_userStore,
-		m_i18n
+		m_i18n,
+		*m_themeManager
 	);
 
 	if (auto view = event.CreateView(std::move(viewContext)); view != nullptr)
 	{
 		switch (view->GetLayerType())
-			{
-			case tb::ui::LayerType::Global:
-			{
-				m_globalViews.emplace_back(std::move(view));
-				break;
-			}
-			case tb::ui::LayerType::User:
-			{
-				m_userViews.emplace_back(std::move(view));
-				break;
-			}
-			case tb::ui::LayerType::Unknown:
-			{
-				//TODO: Handle unknown view layer type
-				break;
-			}
+		{
+		case tb::ui::LayerType::Global:
+		{
+			m_globalViews.emplace_back(std::move(view));
+			break;
+		}
+		case tb::ui::LayerType::User:
+		{
+			m_userViews.emplace_back(std::move(view));
+			break;
+		}
+		case tb::ui::LayerType::Unknown:
+		{
+			//TODO: Handle unknown view layer type
+			break;
+		}
 		}
 	}
 	event.Handled = true;

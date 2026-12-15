@@ -3,8 +3,8 @@
 
 #include <memory>
 
-#include <spdlog/spdlog.h>
 #include <spdlog/fmt/std.h>
+#include <spdlog/spdlog.h>
 
 namespace tb::utils
 {

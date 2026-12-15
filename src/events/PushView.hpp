@@ -2,9 +2,9 @@
 #define TB_EVENTS_PUSH_GLOBAL_VIEW_HPP
 
 #include "events/Event.hpp"
-#include "ui/views/GenericView.hpp"
-#include "ui/ViewData.hpp"
 #include "ui/ViewContext.hpp"
+#include "ui/ViewData.hpp"
+#include "ui/views/GenericView.hpp"
 
 #include <functional>
 #include <memory>

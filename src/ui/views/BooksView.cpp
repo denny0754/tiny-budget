@@ -1,6 +1,6 @@
-#include "ui/views/BooksView.hpp"
-#include "ui/stores/BookStore.hpp"
 #include "events/PushView.hpp"
+#include "ui/stores/BookStore.hpp"
+#include "ui/views/BooksView.hpp"
 
 #include <algorithm>
 #include <array>
@@ -214,8 +214,10 @@ void BooksView::Render()
 void BooksView::RenderListMode()
 {
 	auto& store = GetBookStore();
+	const auto& theme = GetContext()->themeManager;
 
-	if (ImGui::Button(std::format("{}##create_book", Tr("books.action.create", "Create")).c_str()))
+	if (auto style = theme.GetStyle("buttons.primary");
+		ImGui::Button(std::format("{}##create_book", Tr("books.action.create", "Create")).c_str()))
 	{
 		TB_CREATE_PUSH_VIEW_EVENT_CMD(
 			GetContext()->eventDispatcher,
@@ -245,7 +247,8 @@ void BooksView::RenderListMode()
 	if (!m_activeSearchTerm.empty() || m_searchBuffer[0] != '\0')
 	{
 		ImGui::SameLine();
-		if (ImGui::Button(std::format("{}##clear_search", Tr("common.clear", "Clear")).c_str()))
+		if (auto style = theme.GetStyle("buttons.secondary");
+			ImGui::Button(std::format("{}##clear_search", Tr("common.clear", "Clear")).c_str()))
 		{
 			m_searchBuffer[0] = '\0';
 			m_activeSearchTerm.clear();
@@ -265,6 +268,7 @@ void BooksView::RenderListMode()
 
 	if (!m_errorMessage.empty())
 	{
+		auto style = theme.GetStyle("colors.danger");
 		ImGui::TextWrapped("%s", m_errorMessage.c_str());
 	}
 
@@ -297,11 +301,17 @@ void BooksView::RenderListMode()
 			ImGui::TextUnformatted(book.name.c_str());
 
 			ImGui::TableSetColumnIndex(1);
-			ImGui::TextUnformatted(book.description.c_str());
+			{
+				auto style = theme.GetStyle("text.muted");
+				ImGui::TextUnformatted(book.description.c_str());
+			}
 
 			ImGui::TableSetColumnIndex(2);
-			const std::string updatedStr = FormatTimestamp(book.updated_on);
-			ImGui::TextUnformatted(updatedStr.c_str());
+			{
+				auto style = theme.GetStyle("text.muted");
+				const std::string updatedStr = FormatTimestamp(book.updated_on);
+				ImGui::TextUnformatted(updatedStr.c_str());
+			}
 
 			ImGui::TableSetColumnIndex(3);
 			if (isActive)
@@ -312,15 +322,18 @@ void BooksView::RenderListMode()
 				const ImVec2 cursorPos = ImGui::GetCursorScreenPos();
 				const ImVec2 circleCenter(cursorPos.x + radius, cursorPos.y + rowHeight * 0.5f);
 
-				ImGui::GetWindowDrawList()->AddCircleFilled(circleCenter, radius, IM_COL32(46, 204, 113, 255));
+				ImGui::GetWindowDrawList()->AddCircleFilled(circleCenter, radius, IM_COL32(16, 185, 129, 255));
 				ImGui::Dummy(ImVec2(diameter, rowHeight));
 				ImGui::SameLine(0.0f, 4.0f);
 				ImGui::AlignTextToFramePadding();
+
+				auto style = theme.GetStyle("colors.success");
 				ImGui::TextUnformatted(Tr("books.status.active", "Active").c_str());
 			}
 			else
 			{
-				if (ImGui::SmallButton(Tr("books.action.open", "Open").c_str()))
+				if (auto style = theme.GetStyle("buttons.primary");
+					ImGui::SmallButton(Tr("books.action.open", "Open").c_str()))
 				{
 					store.SetActiveBook(book);
 				}
@@ -337,7 +350,8 @@ void BooksView::RenderListMode()
 			}
 
 			ImGui::SameLine();
-			if (ImGui::SmallButton(Tr("common.edit", "Edit").c_str()))
+			if (auto style = theme.GetStyle("buttons.secondary");
+				ImGui::SmallButton(Tr("common.edit", "Edit").c_str()))
 			{
 				TB_CREATE_PUSH_VIEW_EVENT_CMD(
 					GetContext()->eventDispatcher,
@@ -347,7 +361,8 @@ void BooksView::RenderListMode()
 			}
 
 			ImGui::SameLine();
-			if (ImGui::SmallButton(Tr("common.delete", "Delete").c_str()))
+			if (auto style = theme.GetStyle("buttons.danger");
+				ImGui::SmallButton(Tr("common.delete", "Delete").c_str()))
 			{
 				m_pendingDeleteGuid = book.guid;
 				m_pendingDeleteName = book.name;
@@ -390,7 +405,8 @@ void BooksView::RenderListMode()
 		ImGui::Spacing();
 
 		ImGui::BeginDisabled(m_isDeleting);
-		if (ImGui::Button(std::format("{}##confirm_delete", Tr("common.delete", "Delete")).c_str()))
+		if (auto style = theme.GetStyle(m_isDeleting ? "buttons.danger.disabled" : "buttons.danger");
+			ImGui::Button(std::format("{}##confirm_delete", Tr("common.delete", "Delete")).c_str()))
 		{
 			m_isDeleting = true;
 			const std::string targetGuid = m_pendingDeleteGuid;
@@ -422,7 +438,8 @@ void BooksView::RenderListMode()
 		}
 
 		ImGui::SameLine();
-		if (ImGui::Button(std::format("{}##cancel_delete", Tr("common.cancel", "Cancel")).c_str()))
+		if (auto style = theme.GetStyle("buttons.secondary");
+			ImGui::Button(std::format("{}##cancel_delete", Tr("common.cancel", "Cancel")).c_str()))
 		{
 			m_pendingDeleteGuid.clear();
 			m_pendingDeleteName.clear();
@@ -454,23 +471,26 @@ void BooksView::RenderListMode()
 	ImGui::EndDisabled();
 
 	ImGui::SameLine();
-	if (hasExactTotal)
 	{
-		ImGui::Text(
-			"%s",
-			std::format(
-				"{} {} / {} ({} {})",
-				Tr("common.page", "Page"),
-				m_currentPage + 1,
-				totalPages,
-				store.GetTotalCount(),
-				Tr("books.total_suffix", "total")
-			).c_str()
-		);
-	}
-	else
-	{
-		ImGui::Text("%s %u", Tr("common.page", "Page").c_str(), m_currentPage + 1);
+		auto style = theme.GetStyle("text.muted");
+		if (hasExactTotal)
+		{
+			ImGui::Text(
+				"%s",
+				std::format(
+					"{} {} / {} ({} {})",
+					Tr("common.page", "Page"),
+					m_currentPage + 1,
+					totalPages,
+					store.GetTotalCount(),
+					Tr("books.total_suffix", "total")
+				).c_str()
+			);
+		}
+		else
+		{
+			ImGui::Text("%s %u", Tr("common.page", "Page").c_str(), m_currentPage + 1);
+		}
 	}
 
 	ImGui::SameLine();
@@ -484,6 +504,7 @@ void BooksView::RenderListMode()
 	if (m_isLoadingList)
 	{
 		ImGui::SameLine();
+		auto style = theme.GetStyle("text.muted");
 		ImGui::TextUnformatted(Tr("common.loading", "Loading...").c_str());
 	}
 }

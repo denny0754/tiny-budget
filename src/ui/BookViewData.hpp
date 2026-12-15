@@ -1,8 +1,8 @@
 #ifndef TB_UI_BOOK_VIEW_DATA_HPP
 #define TB_UI_BOOK_VIEW_DATA_HPP
 
-#include "ui/ViewData.hpp"
 #include "core/models/dto/Book.hpp"
+#include "ui/ViewData.hpp"
 
 #include <optional>
 

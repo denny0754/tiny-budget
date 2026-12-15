@@ -27,6 +27,29 @@
     }
   },
   "common": {
+    "actions": "Actions",
+    "any": "Any",
+    "cancel": "Cancel",
+    "choose": "Select",
+    "clear": "Clear",
+    "close": "Close",
+    "copied": "Copied",
+    "copy": "Copy",
+    "delete": "Delete",
+    "edit": "Edit",
+    "filters": "Filters",
+    "loading": "Loading...",
+    "next": "Next",
+    "no": "No",
+    "none": "None",
+    "page": "Page",
+    "previous": "Previous",
+    "refresh": "Refresh",
+    "save": "Save",
+    "search": "Search",
+    "select": "Select...",
+    "view": "View",
+    "yes": "Yes",
     "pagination": {
       "previous": "Previous",
       "next": "Next"
@@ -59,6 +82,278 @@
         "edit": "Edit",
         "delete": "Delete"
       }
+    }
+  },
+  "books": {
+    "section": {
+      "title": "Books"
+    },
+    "menu": {
+      "create": "Create Book",
+      "list": "Books List"
+    },
+    "sidebar": {
+      "active_book": "Active Book",
+      "no_active_book": "No book opened",
+      "open_list": "Choose Book..."
+    }
+  },
+  "accounts": {
+    "section": {
+      "title": "Accounts"
+    },
+    "menu": {
+      "list": "Accounts List"
+    },
+    "window": {
+      "list": "Accounts",
+      "view": "Account Details",
+      "edit": "Edit Account",
+      "create": "Create Account"
+    },
+    "action": {
+      "create": "Create"
+    },
+    "search": {
+      "placeholder": "Search accounts..."
+    },
+    "field": {
+      "name1": "Name 1",
+      "name2": "Name 2",
+      "name3": "Name 3",
+      "type": "Account Type",
+      "book": "Book",
+      "created_on": "Created On",
+      "updated_on": "Updated On"
+    },
+    "placeholder": {
+      "select_type": "Select account type..."
+    },
+    "delete": {
+      "confirm_prompt": "Are you sure you want to delete"
+    },
+    "warning": {
+      "no_active_book": "Please open a book first to manage its accounts."
+    },
+    "error": {
+      "missing_id": "Missing account identifier."
+    },
+    "validation": {
+      "name1_required": "Account primary name (Name 1) is required.",
+      "type_required": "Account type is required."
+    },
+    "total_suffix": "total"
+  },
+  "partners": {
+    "section": {
+      "title": "Partners"
+    },
+    "menu": {
+      "list": "Partners List"
+    },
+    "search": {
+      "placeholder": "Search partners..."
+    },
+    "field": {
+      "name1": "Name 1",
+      "name2": "Name 2",
+      "name3": "Name 3"
+    }
+  },
+  "products": {
+    "section": {
+      "title": "Products"
+    },
+    "menu": {
+      "list": "Product List"
+    },
+    "window": {
+      "list": "Products",
+      "view": "Product Details",
+      "edit": "Edit Product",
+      "create": "Create Product"
+    },
+    "action": {
+      "create": "Create"
+    },
+    "search": {
+      "placeholder": "Search products..."
+    },
+    "filter": {
+      "root_only": "Root only",
+      "valid_only": "Currently valid"
+    },
+    "field": {
+      "name": "Name",
+      "book": "Book",
+      "partner": "Partner",
+      "parent": "Parent Product",
+      "depth": "Hierarchy Depth",
+      "is_leaf": "Leaf Product",
+      "replaced_by": "Replaced By",
+      "currency": "Currency",
+      "price": "Price",
+      "validity": "Validity",
+      "valid_from": "Valid From",
+      "valid_to": "Valid To",
+      "created_on": "Created On",
+      "updated_on": "Updated On",
+      "description": "Description"
+    },
+    "parent": {
+      "root": "None (Root)"
+    },
+    "placeholder": {
+      "select_partner": "Select partner...",
+      "select_currency": "Select currency..."
+    },
+    "modal": {
+      "select_partner": "Select Partner",
+      "select_parent": "Select Parent Product",
+      "select_replacement": "Select Replacement Product"
+    },
+    "delete": {
+      "confirm_prompt": "Are you sure you want to delete"
+    },
+    "warning": {
+      "no_active_book": "Please open a book first to manage its products."
+    },
+    "error": {
+      "missing_id": "Missing product identifier."
+    },
+    "validation": {
+      "name_required": "Product name is required.",
+      "partner_required": "Partner is required.",
+      "currency_required": "Currency is required.",
+      "price_non_negative": "Price cannot be negative.",
+      "dates_format": "Valid From and Valid To must use YYYY-MM-DD format.",
+      "dates_order": "Valid From date cannot be after Valid To date."
+    },
+    "total_suffix": "total"
+  },
+  "transactions": {
+    "section": {
+      "title": "Transactions",
+      "items": "Transaction Items"
+    },
+    "menu": {
+      "list": "Transactions List"
+    },
+    "window": {
+      "list": "Transactions",
+      "view": "Transaction Details",
+      "edit": "Edit Transaction",
+      "create": "Create Transaction"
+    },
+    "action": {
+      "create": "Create",
+      "add_line": "Add Line"
+    },
+    "search": {
+      "placeholder": "Search description or notes..."
+    },
+    "filter": {
+      "account": "Account:",
+      "partner": "Partner:",
+      "product": "Product:",
+      "currency": "Currency:",
+      "from": "From:",
+      "to": "To:",
+      "min_amt": "Min:",
+      "max_amt": "Max:"
+    },
+    "field": {
+      "posted_date": "Posted Date",
+      "recorded_at": "Recorded At",
+      "description": "Description",
+      "accounts": "Accounts / Partner",
+      "book": "Book",
+      "currency": "Currency",
+      "amount": "Amount",
+      "entry_mode": "Entry Mode",
+      "offset_account": "Offset Account",
+      "notes": "Notes",
+      "created_on": "Created On",
+      "updated_on": "Updated On"
+    },
+    "item": {
+      "account": "Account",
+      "partner": "Partner",
+      "product": "Product",
+      "quantity": "Qty",
+      "amount": "Amount",
+      "memo": "Memo"
+    },
+    "mode": {
+      "explicit_toggle": "Manual multi-line entry (explicit zero-sum legs)"
+    },
+    "offset": {
+      "unselected": "Offset Account",
+      "auto_leg_label": "Auto contra-entry on"
+    },
+    "explicit": {
+      "net_balance": "Net Balance (must be 0.00)"
+    },
+    "placeholder": {
+      "select_currency": "Select currency...",
+      "select_offset_account": "Select contra / settlement account..."
+    },
+    "modal": {
+      "select_account": "Select Account",
+      "select_partner": "Select Partner",
+      "select_product": "Select Product"
+    },
+    "delete": {
+      "confirm_prompt": "Are you sure you want to delete"
+    },
+    "warning": {
+      "no_active_book": "Please open a book first to manage its transactions."
+    },
+    "error": {
+      "missing_id": "Missing transaction identifier."
+    },
+    "validation": {
+      "description_required": "Description is required.",
+      "posted_date_format": "Posted Date must use YYYY-MM-DD format.",
+      "currency_required": "Currency is required.",
+      "offset_account_required": "Offset Account is required.",
+      "items_required": "Every item line requires an Account, a Partner, and a non-zero Amount.",
+      "offset_nonzero": "Total item amount cannot be zero when using an Offset Account.",
+      "double_entry_balance": "Explicit multi-line mode requires at least two lines balancing to 0.00."
+    },
+    "total_suffix": "total"
+  },
+  "settings": {
+    "section": {
+      "title": "Settings"
+    },
+    "menu": {
+      "open": "Settings"
+    },
+    "window": {
+      "title": "Settings"
+    },
+    "tab": {
+      "general": "General",
+      "about": "About"
+    },
+    "general": {
+      "language_section": "Language",
+      "user_section": "User Information"
+    },
+    "field": {
+      "language": "Language",
+      "user_id": "User ID"
+    },
+    "about": {
+      "app_name": "Application",
+      "version": "Version",
+      "description_label": "Description",
+      "description": "Cross-platform personal finance and double-entry bookkeeping desktop application.",
+      "github": "GitHub"
+    },
+    "error": {
+      "language_load_failed": "Failed to load selected language."
     }
   }
 }

@@ -25,5 +25,335 @@
       "weak_password": "La password deve contenere almeno {{min_length}} caratteri.",
       "passwords_mismatch": "Le password non corrispondono."
     }
+  },
+  "common": {
+    "actions": "Azioni",
+    "any": "Qualsiasi",
+    "cancel": "Annulla",
+    "choose": "Seleziona",
+    "clear": "Pulisci",
+    "close": "Chiudi",
+    "copied": "Copiato",
+    "copy": "Copia",
+    "delete": "Elimina",
+    "edit": "Modifica",
+    "filters": "Filtri",
+    "loading": "Caricamento...",
+    "next": "Successivo",
+    "no": "No",
+    "none": "Nessuno",
+    "page": "Pagina",
+    "previous": "Precedente",
+    "refresh": "Aggiorna",
+    "save": "Salva",
+    "search": "Cerca",
+    "select": "Seleziona...",
+    "view": "Visualizza",
+    "yes": "Sì",
+    "pagination": {
+      "previous": "Precedente",
+      "next": "Successivo"
+    }
+  },
+  "book": {
+    "create": {
+      "title": "Crea libro",
+      "fields": {
+        "name": "Nome",
+        "description": "Descrizione"
+      },
+      "create_action": "Crea",
+      "cancel_action": "Annulla"
+    },
+    "list": {
+      "title": "Libri",
+      "columns": {
+        "guid": "GUID",
+        "name": "Nome",
+        "description": "Descrizione",
+        "created_on": "Creato il",
+        "updated_on": "Aggiornato il",
+        "view": "Visualizza",
+        "edit": "Modifica",
+        "delete": "Elimina"
+      },
+      "actions": {
+        "view": "Visualizza",
+        "edit": "Modifica",
+        "delete": "Elimina"
+      }
+    }
+  },
+  "books": {
+    "section": {
+      "title": "Libri"
+    },
+    "menu": {
+      "create": "Crea libro",
+      "list": "Elenco libri"
+    },
+    "sidebar": {
+      "active_book": "Libro attivo",
+      "no_active_book": "Nessun libro aperto",
+      "open_list": "Scegli libro..."
+    }
+  },
+  "accounts": {
+    "section": {
+      "title": "Conti"
+    },
+    "menu": {
+      "list": "Elenco conti"
+    },
+    "window": {
+      "list": "Conti",
+      "view": "Dettagli conto",
+      "edit": "Modifica conto",
+      "create": "Crea conto"
+    },
+    "action": {
+      "create": "Crea"
+    },
+    "search": {
+      "placeholder": "Cerca conti..."
+    },
+    "field": {
+      "name1": "Nome 1",
+      "name2": "Nome 2",
+      "name3": "Nome 3",
+      "type": "Tipo di conto",
+      "book": "Libro",
+      "created_on": "Creato il",
+      "updated_on": "Aggiornato il"
+    },
+    "placeholder": {
+      "select_type": "Seleziona tipo di conto..."
+    },
+    "delete": {
+      "confirm_prompt": "Sei sicuro di voler eliminare"
+    },
+    "warning": {
+      "no_active_book": "Apri prima un libro per gestirne i conti."
+    },
+    "error": {
+      "missing_id": "Identificativo conto mancante."
+    },
+    "validation": {
+      "name1_required": "Il nome principale del conto (Nome 1) è obbligatorio.",
+      "type_required": "Il tipo di conto è obbligatorio."
+    },
+    "total_suffix": "totali"
+  },
+  "partners": {
+    "section": {
+      "title": "Controparti"
+    },
+    "menu": {
+      "list": "Elenco controparti"
+    },
+    "search": {
+      "placeholder": "Cerca controparti..."
+    },
+    "field": {
+      "name1": "Nome 1",
+      "name2": "Nome 2",
+      "name3": "Nome 3"
+    }
+  },
+  "products": {
+    "section": {
+      "title": "Prodotti"
+    },
+    "menu": {
+      "list": "Elenco prodotti"
+    },
+    "window": {
+      "list": "Prodotti",
+      "view": "Dettagli prodotto",
+      "edit": "Modifica prodotto",
+      "create": "Crea prodotto"
+    },
+    "action": {
+      "create": "Crea"
+    },
+    "search": {
+      "placeholder": "Cerca prodotti..."
+    },
+    "filter": {
+      "root_only": "Solo radice",
+      "valid_only": "Attualmente validi"
+    },
+    "field": {
+      "name": "Nome",
+      "book": "Libro",
+      "partner": "Controparte",
+      "parent": "Prodotto padre",
+      "depth": "Livello gerarchia",
+      "is_leaf": "Prodotto foglia",
+      "replaced_by": "Sostituito da",
+      "currency": "Valuta",
+      "price": "Prezzo",
+      "validity": "Validità",
+      "valid_from": "Valido dal",
+      "valid_to": "Valido al",
+      "created_on": "Creato il",
+      "updated_on": "Aggiornato il",
+      "description": "Descrizione"
+    },
+    "parent": {
+      "root": "Nessuno (Radice)"
+    },
+    "placeholder": {
+      "select_partner": "Seleziona controparte...",
+      "select_currency": "Seleziona valuta..."
+    },
+    "modal": {
+      "select_partner": "Seleziona controparte",
+      "select_parent": "Seleziona prodotto padre",
+      "select_replacement": "Seleziona prodotto sostitutivo"
+    },
+    "delete": {
+      "confirm_prompt": "Sei sicuro di voler eliminare"
+    },
+    "warning": {
+      "no_active_book": "Apri prima un libro per gestirne i prodotti."
+    },
+    "error": {
+      "missing_id": "Identificativo prodotto mancante."
+    },
+    "validation": {
+      "name_required": "Il nome del prodotto è obbligatorio.",
+      "partner_required": "La controparte è obbligatoria.",
+      "currency_required": "La valuta è obbligatoria.",
+      "price_non_negative": "Il prezzo non può essere negativo.",
+      "dates_format": "Valido dal e Valido al devono usare il formato YYYY-MM-DD.",
+      "dates_order": "La data Valido dal non può essere successiva a Valido al."
+    },
+    "total_suffix": "totali"
+  },
+  "transactions": {
+    "section": {
+      "title": "Transazioni",
+      "items": "Righe transazione"
+    },
+    "menu": {
+      "list": "Elenco transazioni"
+    },
+    "window": {
+      "list": "Transazioni",
+      "view": "Dettagli transazione",
+      "edit": "Modifica transazione",
+      "create": "Crea transazione"
+    },
+    "action": {
+      "create": "Crea",
+      "add_line": "Aggiungi riga"
+    },
+    "search": {
+      "placeholder": "Cerca descrizione o note..."
+    },
+    "filter": {
+      "account": "Conto:",
+      "partner": "Controparte:",
+      "product": "Prodotto:",
+      "currency": "Valuta:",
+      "from": "Dal:",
+      "to": "Al:",
+      "min_amt": "Min:",
+      "max_amt": "Max:"
+    },
+    "field": {
+      "posted_date": "Data contabile",
+      "recorded_at": "Registrata il",
+      "description": "Descrizione",
+      "accounts": "Conti / Controparte",
+      "book": "Libro",
+      "currency": "Valuta",
+      "amount": "Importo",
+      "entry_mode": "Modalità inserimento",
+      "offset_account": "Conto di contropartita",
+      "notes": "Note",
+      "created_on": "Creato il",
+      "updated_on": "Aggiornato il"
+    },
+    "item": {
+      "account": "Conto",
+      "partner": "Controparte",
+      "product": "Prodotto",
+      "quantity": "Qtà",
+      "amount": "Importo",
+      "memo": "Causale"
+    },
+    "mode": {
+      "explicit_toggle": "Inserimento manuale multiriga (righe esplicite a somma zero)"
+    },
+    "offset": {
+      "unselected": "Conto di contropartita",
+      "auto_leg_label": "Contropartita automatica su"
+    },
+    "explicit": {
+      "net_balance": "Saldo netto (deve essere 0.00)"
+    },
+    "placeholder": {
+      "select_currency": "Seleziona valuta...",
+      "select_offset_account": "Seleziona conto di contropartita / regolamento..."
+    },
+    "modal": {
+      "select_account": "Seleziona conto",
+      "select_partner": "Seleziona controparte",
+      "select_product": "Seleziona prodotto"
+    },
+    "delete": {
+      "confirm_prompt": "Sei sicuro di voler eliminare"
+    },
+    "warning": {
+      "no_active_book": "Apri prima un libro per gestirne le transazioni."
+    },
+    "error": {
+      "missing_id": "Identificativo transazione mancante."
+    },
+    "validation": {
+      "description_required": "La descrizione è obbligatoria.",
+      "posted_date_format": "La data contabile deve usare il formato YYYY-MM-DD.",
+      "currency_required": "La valuta è obbligatoria.",
+      "offset_account_required": "Il conto di contropartita è obbligatorio.",
+      "items_required": "Ogni riga richiede un conto, una controparte e un importo diverso da zero.",
+      "offset_nonzero": "L'importo totale delle righe non può essere zero quando si utilizza un conto di contropartita.",
+      "double_entry_balance": "La modalità manuale multiriga richiede almeno due righe con saldo pari a 0.00."
+    },
+    "total_suffix": "totali"
+  },
+  "settings": {
+    "section": {
+      "title": "Impostazioni"
+    },
+    "menu": {
+      "open": "Impostazioni"
+    },
+    "window": {
+      "title": "Impostazioni"
+    },
+    "tab": {
+      "general": "Generale",
+      "about": "Informazioni"
+    },
+    "general": {
+      "language_section": "Lingua",
+      "user_section": "Informazioni utente"
+    },
+    "field": {
+      "language": "Lingua",
+      "user_id": "ID utente"
+    },
+    "about": {
+      "app_name": "Applicazione",
+      "version": "Versione",
+      "description_label": "Descrizione",
+      "description": "Applicazione desktop multipiattaforma per la finanza personale e la contabilità in partita doppia.",
+      "github": "GitHub"
+    },
+    "error": {
+      "language_load_failed": "Impossibile caricare la lingua selezionata."
+    }
   }
 }

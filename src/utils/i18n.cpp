@@ -1,9 +1,9 @@
-#include "utils/i18n.hpp"
 #include "utils/Logger.hpp"
+#include "utils/i18n.hpp"
 
 #include <fstream>
-#include <utility>
 #include <nlohmann/json.hpp>
+#include <utility>
 
 namespace tb::utils
 {

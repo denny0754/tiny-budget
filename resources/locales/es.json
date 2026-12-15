@@ -25,5 +25,335 @@
       "weak_password": "La contraseña debe tener al menos {{min_length}} caracteres.",
       "passwords_mismatch": "Las contraseñas no coinciden."
     }
+  },
+  "common": {
+    "actions": "Acciones",
+    "any": "Cualquiera",
+    "cancel": "Cancelar",
+    "choose": "Seleccionar",
+    "clear": "Limpiar",
+    "close": "Cerrar",
+    "copied": "Copiado",
+    "copy": "Copiar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "filters": "Filtros",
+    "loading": "Cargando...",
+    "next": "Siguiente",
+    "no": "No",
+    "none": "Ninguno",
+    "page": "Página",
+    "previous": "Anterior",
+    "refresh": "Actualizar",
+    "save": "Guardar",
+    "search": "Buscar",
+    "select": "Seleccionar...",
+    "view": "Ver",
+    "yes": "Sí",
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
+  },
+  "book": {
+    "create": {
+      "title": "Crear libro",
+      "fields": {
+        "name": "Nombre",
+        "description": "Descripción"
+      },
+      "create_action": "Crear",
+      "cancel_action": "Cancelar"
+    },
+    "list": {
+      "title": "Libros",
+      "columns": {
+        "guid": "GUID",
+        "name": "Nombre",
+        "description": "Descripción",
+        "created_on": "Creado el",
+        "updated_on": "Actualizado el",
+        "view": "Ver",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      },
+      "actions": {
+        "view": "Ver",
+        "edit": "Editar",
+        "delete": "Eliminar"
+      }
+    }
+  },
+  "books": {
+    "section": {
+      "title": "Libros"
+    },
+    "menu": {
+      "create": "Crear libro",
+      "list": "Lista de libros"
+    },
+    "sidebar": {
+      "active_book": "Libro activo",
+      "no_active_book": "Ningún libro abierto",
+      "open_list": "Elegir libro..."
+    }
+  },
+  "accounts": {
+    "section": {
+      "title": "Cuentas"
+    },
+    "menu": {
+      "list": "Lista de cuentas"
+    },
+    "window": {
+      "list": "Cuentas",
+      "view": "Detalles de la cuenta",
+      "edit": "Editar cuenta",
+      "create": "Crear cuenta"
+    },
+    "action": {
+      "create": "Crear"
+    },
+    "search": {
+      "placeholder": "Buscar cuentas..."
+    },
+    "field": {
+      "name1": "Nombre 1",
+      "name2": "Nombre 2",
+      "name3": "Nombre 3",
+      "type": "Tipo de cuenta",
+      "book": "Libro",
+      "created_on": "Creado el",
+      "updated_on": "Actualizado el"
+    },
+    "placeholder": {
+      "select_type": "Seleccionar tipo de cuenta..."
+    },
+    "delete": {
+      "confirm_prompt": "¿Está seguro de que desea eliminar"
+    },
+    "warning": {
+      "no_active_book": "Abra primero un libro para gestionar sus cuentas."
+    },
+    "error": {
+      "missing_id": "Falta el identificador de la cuenta."
+    },
+    "validation": {
+      "name1_required": "El nombre principal de la cuenta (Nombre 1) es obligatorio.",
+      "type_required": "El tipo de cuenta es obligatorio."
+    },
+    "total_suffix": "en total"
+  },
+  "partners": {
+    "section": {
+      "title": "Terceros"
+    },
+    "menu": {
+      "list": "Lista de terceros"
+    },
+    "search": {
+      "placeholder": "Buscar terceros..."
+    },
+    "field": {
+      "name1": "Nombre 1",
+      "name2": "Nombre 2",
+      "name3": "Nombre 3"
+    }
+  },
+  "products": {
+    "section": {
+      "title": "Productos"
+    },
+    "menu": {
+      "list": "Lista de productos"
+    },
+    "window": {
+      "list": "Productos",
+      "view": "Detalles del producto",
+      "edit": "Editar producto",
+      "create": "Crear producto"
+    },
+    "action": {
+      "create": "Crear"
+    },
+    "search": {
+      "placeholder": "Buscar productos..."
+    },
+    "filter": {
+      "root_only": "Solo raíz",
+      "valid_only": "Vigentes actualmente"
+    },
+    "field": {
+      "name": "Nombre",
+      "book": "Libro",
+      "partner": "Tercero",
+      "parent": "Producto padre",
+      "depth": "Nivel de jerarquía",
+      "is_leaf": "Producto hoja",
+      "replaced_by": "Reemplazado por",
+      "currency": "Moneda",
+      "price": "Precio",
+      "validity": "Validez",
+      "valid_from": "Válido desde",
+      "valid_to": "Válido hasta",
+      "created_on": "Creado el",
+      "updated_on": "Actualizado el",
+      "description": "Descripción"
+    },
+    "parent": {
+      "root": "Ninguno (Raíz)"
+    },
+    "placeholder": {
+      "select_partner": "Seleccionar tercero...",
+      "select_currency": "Seleccionar moneda..."
+    },
+    "modal": {
+      "select_partner": "Seleccionar tercero",
+      "select_parent": "Seleccionar producto padre",
+      "select_replacement": "Seleccionar producto de reemplazo"
+    },
+    "delete": {
+      "confirm_prompt": "¿Está seguro de que desea eliminar"
+    },
+    "warning": {
+      "no_active_book": "Abra primero un libro para gestionar sus productos."
+    },
+    "error": {
+      "missing_id": "Falta el identificador del producto."
+    },
+    "validation": {
+      "name_required": "El nombre del producto es obligatorio.",
+      "partner_required": "El tercero es obligatorio.",
+      "currency_required": "La moneda es obligatoria.",
+      "price_non_negative": "El precio no puede ser negativo.",
+      "dates_format": "Válido desde y Válido hasta deben usar el formato YYYY-MM-DD.",
+      "dates_order": "La fecha Válido desde no puede ser posterior a Válido hasta."
+    },
+    "total_suffix": "en total"
+  },
+  "transactions": {
+    "section": {
+      "title": "Transacciones",
+      "items": "Líneas de transacción"
+    },
+    "menu": {
+      "list": "Lista de transacciones"
+    },
+    "window": {
+      "list": "Transacciones",
+      "view": "Detalles de la transacción",
+      "edit": "Editar transacción",
+      "create": "Crear transacción"
+    },
+    "action": {
+      "create": "Crear",
+      "add_line": "Añadir línea"
+    },
+    "search": {
+      "placeholder": "Buscar descripción o notas..."
+    },
+    "filter": {
+      "account": "Cuenta:",
+      "partner": "Tercero:",
+      "product": "Producto:",
+      "currency": "Moneda:",
+      "from": "Desde:",
+      "to": "Hasta:",
+      "min_amt": "Mín.:",
+      "max_amt": "Máx.:"
+    },
+    "field": {
+      "posted_date": "Fecha contable",
+      "recorded_at": "Registrado el",
+      "description": "Descripción",
+      "accounts": "Cuentas / Tercero",
+      "book": "Libro",
+      "currency": "Moneda",
+      "amount": "Importe",
+      "entry_mode": "Modo de entrada",
+      "offset_account": "Cuenta de contrapartida",
+      "notes": "Notas",
+      "created_on": "Creado el",
+      "updated_on": "Actualizado el"
+    },
+    "item": {
+      "account": "Cuenta",
+      "partner": "Tercero",
+      "product": "Producto",
+      "quantity": "Cant.",
+      "amount": "Importe",
+      "memo": "Concepto"
+    },
+    "mode": {
+      "explicit_toggle": "Entrada manual multilínea (partidas explícitas de suma cero)"
+    },
+    "offset": {
+      "unselected": "Cuenta de contrapartida",
+      "auto_leg_label": "Contrapartida automática en"
+    },
+    "explicit": {
+      "net_balance": "Saldo neto (debe ser 0.00)"
+    },
+    "placeholder": {
+      "select_currency": "Seleccionar moneda...",
+      "select_offset_account": "Seleccionar cuenta de contrapartida / liquidación..."
+    },
+    "modal": {
+      "select_account": "Seleccionar cuenta",
+      "select_partner": "Seleccionar tercero",
+      "select_product": "Seleccionar producto"
+    },
+    "delete": {
+      "confirm_prompt": "¿Está seguro de que desea eliminar"
+    },
+    "warning": {
+      "no_active_book": "Abra primero un libro para gestionar sus transacciones."
+    },
+    "error": {
+      "missing_id": "Falta el identificador de la transacción."
+    },
+    "validation": {
+      "description_required": "La descripción es obligatoria.",
+      "posted_date_format": "La fecha contable debe usar el formato YYYY-MM-DD.",
+      "currency_required": "La moneda es obligatoria.",
+      "offset_account_required": "La cuenta de contrapartida es obligatoria.",
+      "items_required": "Cada línea requiere una cuenta, un tercero y un importe distinto de cero.",
+      "offset_nonzero": "El importe total de las líneas no puede ser cero cuando se usa una cuenta de contrapartida.",
+      "double_entry_balance": "El modo manual multilínea requiere al menos dos líneas que cuadren a 0.00."
+    },
+    "total_suffix": "en total"
+  },
+  "settings": {
+    "section": {
+      "title": "Configuración"
+    },
+    "menu": {
+      "open": "Configuración"
+    },
+    "window": {
+      "title": "Configuración"
+    },
+    "tab": {
+      "general": "General",
+      "about": "Acerca de"
+    },
+    "general": {
+      "language_section": "Idioma",
+      "user_section": "Información del usuario"
+    },
+    "field": {
+      "language": "Idioma",
+      "user_id": "ID de usuario"
+    },
+    "about": {
+      "app_name": "Aplicación",
+      "version": "Versión",
+      "description_label": "Descripción",
+      "description": "Aplicación de escritorio multiplataforma de finanzas personales y contabilidad por partida doble.",
+      "github": "GitHub"
+    },
+    "error": {
+      "language_load_failed": "No se pudo cargar el idioma seleccionado."
+    }
   }
 }

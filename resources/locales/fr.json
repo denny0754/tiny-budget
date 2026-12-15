@@ -25,5 +25,335 @@
       "weak_password": "Le mot de passe doit contenir au moins {{min_length}} caractères.",
       "passwords_mismatch": "Les mots de passe ne correspondent pas."
     }
+  },
+  "common": {
+    "actions": "Actions",
+    "any": "Tous",
+    "cancel": "Annuler",
+    "choose": "Sélectionner",
+    "clear": "Effacer",
+    "close": "Fermer",
+    "copied": "Copié",
+    "copy": "Copier",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "filters": "Filtres",
+    "loading": "Chargement...",
+    "next": "Suivant",
+    "no": "Non",
+    "none": "Aucun",
+    "page": "Page",
+    "previous": "Précédent",
+    "refresh": "Actualiser",
+    "save": "Enregistrer",
+    "search": "Rechercher",
+    "select": "Sélectionner...",
+    "view": "Voir",
+    "yes": "Oui",
+    "pagination": {
+      "previous": "Précédent",
+      "next": "Suivant"
+    }
+  },
+  "book": {
+    "create": {
+      "title": "Créer un livre",
+      "fields": {
+        "name": "Nom",
+        "description": "Description"
+      },
+      "create_action": "Créer",
+      "cancel_action": "Annuler"
+    },
+    "list": {
+      "title": "Livres",
+      "columns": {
+        "guid": "GUID",
+        "name": "Nom",
+        "description": "Description",
+        "created_on": "Créé le",
+        "updated_on": "Mis à jour le",
+        "view": "Voir",
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      },
+      "actions": {
+        "view": "Voir",
+        "edit": "Modifier",
+        "delete": "Supprimer"
+      }
+    }
+  },
+  "books": {
+    "section": {
+      "title": "Livres"
+    },
+    "menu": {
+      "create": "Créer un livre",
+      "list": "Liste des livres"
+    },
+    "sidebar": {
+      "active_book": "Livre actif",
+      "no_active_book": "Aucun livre ouvert",
+      "open_list": "Choisir un livre..."
+    }
+  },
+  "accounts": {
+    "section": {
+      "title": "Comptes"
+    },
+    "menu": {
+      "list": "Liste des comptes"
+    },
+    "window": {
+      "list": "Comptes",
+      "view": "Détails du compte",
+      "edit": "Modifier le compte",
+      "create": "Créer un compte"
+    },
+    "action": {
+      "create": "Créer"
+    },
+    "search": {
+      "placeholder": "Rechercher des comptes..."
+    },
+    "field": {
+      "name1": "Nom 1",
+      "name2": "Nom 2",
+      "name3": "Nom 3",
+      "type": "Type de compte",
+      "book": "Livre",
+      "created_on": "Créé le",
+      "updated_on": "Mis à jour le"
+    },
+    "placeholder": {
+      "select_type": "Sélectionner un type de compte..."
+    },
+    "delete": {
+      "confirm_prompt": "Voulez-vous vraiment supprimer"
+    },
+    "warning": {
+      "no_active_book": "Veuillez d'abord ouvrir un livre pour gérer ses comptes."
+    },
+    "error": {
+      "missing_id": "Identifiant de compte manquant."
+    },
+    "validation": {
+      "name1_required": "Le nom principal du compte (Nom 1) est obligatoire.",
+      "type_required": "Le type de compte est obligatoire."
+    },
+    "total_suffix": "au total"
+  },
+  "partners": {
+    "section": {
+      "title": "Tiers"
+    },
+    "menu": {
+      "list": "Liste des tiers"
+    },
+    "search": {
+      "placeholder": "Rechercher des tiers..."
+    },
+    "field": {
+      "name1": "Nom 1",
+      "name2": "Nom 2",
+      "name3": "Nom 3"
+    }
+  },
+  "products": {
+    "section": {
+      "title": "Produits"
+    },
+    "menu": {
+      "list": "Liste des produits"
+    },
+    "window": {
+      "list": "Produits",
+      "view": "Détails du produit",
+      "edit": "Modifier le produit",
+      "create": "Créer un produit"
+    },
+    "action": {
+      "create": "Créer"
+    },
+    "search": {
+      "placeholder": "Rechercher des produits..."
+    },
+    "filter": {
+      "root_only": "Racine uniquement",
+      "valid_only": "Actuellement valides"
+    },
+    "field": {
+      "name": "Nom",
+      "book": "Livre",
+      "partner": "Tiers",
+      "parent": "Produit parent",
+      "depth": "Niveau hiérarchique",
+      "is_leaf": "Produit feuille",
+      "replaced_by": "Remplacé par",
+      "currency": "Devise",
+      "price": "Prix",
+      "validity": "Validité",
+      "valid_from": "Valide du",
+      "valid_to": "Valide jusqu'au",
+      "created_on": "Créé le",
+      "updated_on": "Mis à jour le",
+      "description": "Description"
+    },
+    "parent": {
+      "root": "Aucun (Racine)"
+    },
+    "placeholder": {
+      "select_partner": "Sélectionner un tiers...",
+      "select_currency": "Sélectionner une devise..."
+    },
+    "modal": {
+      "select_partner": "Sélectionner un tiers",
+      "select_parent": "Sélectionner un produit parent",
+      "select_replacement": "Sélectionner un produit de remplacement"
+    },
+    "delete": {
+      "confirm_prompt": "Voulez-vous vraiment supprimer"
+    },
+    "warning": {
+      "no_active_book": "Veuillez d'abord ouvrir un livre pour gérer ses produits."
+    },
+    "error": {
+      "missing_id": "Identifiant de produit manquant."
+    },
+    "validation": {
+      "name_required": "Le nom du produit est obligatoire.",
+      "partner_required": "Le tiers est obligatoire.",
+      "currency_required": "La devise est obligatoire.",
+      "price_non_negative": "Le prix ne peut pas être négatif.",
+      "dates_format": "Valide du et Valide jusqu'au doivent utiliser le format YYYY-MM-DD.",
+      "dates_order": "La date Valide du ne peut pas être postérieure à Valide jusqu'au."
+    },
+    "total_suffix": "au total"
+  },
+  "transactions": {
+    "section": {
+      "title": "Transactions",
+      "items": "Écritures de la transaction"
+    },
+    "menu": {
+      "list": "Liste des transactions"
+    },
+    "window": {
+      "list": "Transactions",
+      "view": "Détails de la transaction",
+      "edit": "Modifier la transaction",
+      "create": "Créer une transaction"
+    },
+    "action": {
+      "create": "Créer",
+      "add_line": "Ajouter une ligne"
+    },
+    "search": {
+      "placeholder": "Rechercher dans la description ou les notes..."
+    },
+    "filter": {
+      "account": "Compte :",
+      "partner": "Tiers :",
+      "product": "Produit :",
+      "currency": "Devise :",
+      "from": "Du :",
+      "to": "Au :",
+      "min_amt": "Min :",
+      "max_amt": "Max :"
+    },
+    "field": {
+      "posted_date": "Date comptable",
+      "recorded_at": "Enregistré le",
+      "description": "Description",
+      "accounts": "Comptes / Tiers",
+      "book": "Livre",
+      "currency": "Devise",
+      "amount": "Montant",
+      "entry_mode": "Mode de saisie",
+      "offset_account": "Compte de contrepartie",
+      "notes": "Notes",
+      "created_on": "Créé le",
+      "updated_on": "Mis à jour le"
+    },
+    "item": {
+      "account": "Compte",
+      "partner": "Tiers",
+      "product": "Produit",
+      "quantity": "Qté",
+      "amount": "Montant",
+      "memo": "Libellé"
+    },
+    "mode": {
+      "explicit_toggle": "Saisie manuelle multiligne (lignes explicites équilibrées à zéro)"
+    },
+    "offset": {
+      "unselected": "Compte de contrepartie",
+      "auto_leg_label": "Contrepartie automatique sur"
+    },
+    "explicit": {
+      "net_balance": "Solde net (doit être 0.00)"
+    },
+    "placeholder": {
+      "select_currency": "Sélectionner une devise...",
+      "select_offset_account": "Sélectionner un compte de contrepartie / règlement..."
+    },
+    "modal": {
+      "select_account": "Sélectionner un compte",
+      "select_partner": "Sélectionner un tiers",
+      "select_product": "Sélectionner un produit"
+    },
+    "delete": {
+      "confirm_prompt": "Voulez-vous vraiment supprimer"
+    },
+    "warning": {
+      "no_active_book": "Veuillez d'abord ouvrir un livre pour gérer ses transactions."
+    },
+    "error": {
+      "missing_id": "Identifiant de transaction manquant."
+    },
+    "validation": {
+      "description_required": "La description est obligatoire.",
+      "posted_date_format": "La date comptable doit utiliser le format YYYY-MM-DD.",
+      "currency_required": "La devise est obligatoire.",
+      "offset_account_required": "Le compte de contrepartie est obligatoire.",
+      "items_required": "Chaque ligne nécessite un compte, un tiers et un montant non nul.",
+      "offset_nonzero": "Le montant total des lignes ne peut pas être nul lorsqu'un compte de contrepartie est utilisé.",
+      "double_entry_balance": "Le mode manuel multiligne nécessite au moins deux lignes équilibrées à 0.00."
+    },
+    "total_suffix": "au total"
+  },
+  "settings": {
+    "section": {
+      "title": "Paramètres"
+    },
+    "menu": {
+      "open": "Paramètres"
+    },
+    "window": {
+      "title": "Paramètres"
+    },
+    "tab": {
+      "general": "Général",
+      "about": "À propos"
+    },
+    "general": {
+      "language_section": "Langue",
+      "user_section": "Informations utilisateur"
+    },
+    "field": {
+      "language": "Langue",
+      "user_id": "Identifiant utilisateur"
+    },
+    "about": {
+      "app_name": "Application",
+      "version": "Version",
+      "description_label": "Description",
+      "description": "Application de bureau multiplateforme de finances personnelles et de comptabilité en partie double.",
+      "github": "GitHub"
+    },
+    "error": {
+      "language_load_failed": "Échec du chargement de la langue sélectionnée."
+    }
   }
 }

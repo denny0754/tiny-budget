@@ -17,7 +17,16 @@ add_library(tb-core-lib STATIC
 	"core/db/GenericSession.cpp"
 	"core/db/SecuritySession.cpp"
 	"core/db/UserSession.cpp"
+	"core/db/repo/AccountRepository.cpp"
+	"core/db/repo/AccountTypeRepository.cpp"
 	"core/db/repo/AuthRepository.cpp"
+	"core/db/repo/BookRepository.cpp"
+	"core/db/repo/CurrencyRepository.cpp"
+	"core/db/repo/PartnerRepository.cpp"
+	"core/db/repo/ProductRepository.cpp"
+	"core/db/repo/TransactionRepository.cpp"
+	"core/db/repo/TransactionItemRepository.cpp"
+
 	"core/models/dbo/migrations/User.cpp"
 	"core/models/dbo/migrations/Security.cpp"
 	"core/app/Application.cpp"
@@ -25,15 +34,29 @@ add_library(tb-core-lib STATIC
 	"ui/stores/SystemStore.cpp"
 	"ui/stores/UserStore.cpp"
 	"ui/stores/AuthStore.cpp"
+	"ui/stores/AccountStore.cpp"
+	"ui/stores/AccountTypeStore.cpp"
+	"ui/stores/BookStore.cpp"
+	"ui/stores/CurrencyStore.cpp"
+	"ui/stores/PartnerStore.cpp"
+	"ui/stores/ProductStore.cpp"
+	"ui/stores/TransactionStore.cpp"
 	"ui/ViewManager.cpp"
 	"ui/views/AuthForm.cpp"
 	"ui/views/SideMenu.cpp"
+	"ui/views/AccountsView.cpp"
+	"ui/views/BooksView.cpp"
+	"ui/views/PartnersView.cpp"
+	"ui/views/ProductsView.cpp"
+	"ui/views/TransactionsView.cpp"
+	"ui/views/SettingsView.cpp"
+	"ui/styles/ThemeManager.cpp"
 
 	"events/Dispatcher.cpp"
 
 	"utils/i18n.cpp"
 	"utils/Logger.cpp"
- "core/db/repo/BookRepository.cpp" "ui/stores/BookStore.cpp" "ui/views/BooksView.cpp")
+)
 
 tb_configure_migration_seeds(tb-core-lib)
 
@@ -46,6 +69,9 @@ target_compile_definitions(tb-core-lib PUBLIC
 target_link_libraries(
 	tb-core-lib
 	PUBLIC
+	glfw
+	OpenGL::GL
+	imgui::imgui
 	fmt::fmt
 	spdlog::spdlog
 	nlohmann_json::nlohmann_json
@@ -61,7 +87,7 @@ add_executable(
 	tb-app
 	# Entry Point
 	"main.cpp"
-)
+ "ui/views/SettingsView.cpp")
 
 set_target_properties(tb-app PROPERTIES
 	RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"
@@ -71,9 +97,6 @@ target_link_libraries(
 	tb-app
 	PRIVATE
 	tb-core-lib
-	glfw
-	OpenGL::GL
-	imgui::imgui
 )
 
 # Copy locales directory next to the compiled executable
@@ -83,4 +106,12 @@ add_custom_command(
 		"${PROJECT_SOURCE_DIR}/resources/locales"
 		"$<TARGET_FILE_DIR:tb-app>/locales"
 	COMMENT "Copying locales directory to $<TARGET_FILE_DIR:tb-app>/locales"
+)
+
+add_custom_command(
+	TARGET tb-app POST_BUILD
+	COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+		"${PROJECT_SOURCE_DIR}/resources/themes"
+		"$<TARGET_FILE_DIR:tb-app>/themes"
+	COMMENT "Copying themes directory to $<TARGET_FILE_DIR:tb-app>/themes"
 )

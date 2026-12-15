@@ -1,8 +1,18 @@
-#include "ui/views/SideMenu.hpp"
-#include "ui/stores/BookStore.hpp"
-#include "utils/Logger.hpp"
 #include "events/PushView.hpp"
+#include "ui/stores/AccountStore.hpp"
+#include "ui/stores/AccountTypeStore.hpp"
+#include "ui/stores/BookStore.hpp"
+#include "ui/stores/PartnerStore.hpp"
+#include "ui/stores/ProductStore.hpp"
+#include "ui/stores/TransactionStore.hpp"
+#include "ui/views/AccountsView.hpp"
 #include "ui/views/BooksView.hpp"
+#include "ui/views/PartnersView.hpp"
+#include "ui/views/ProductsView.hpp"
+#include "ui/views/SettingsView.hpp"
+#include "ui/views/SideMenu.hpp"
+#include "ui/views/TransactionsView.hpp"
+#include "utils/Logger.hpp"
 
 #include <format>
 #include <optional>
@@ -24,6 +34,11 @@ SideMenu::SideMenu(
 	)
 {
 	GetContext()->userStore.GetSubStore<tb::ui::BookStore>();
+	GetContext()->userStore.GetSubStore<tb::ui::AccountTypeStore>();
+	GetContext()->userStore.GetSubStore<tb::ui::AccountStore>();
+	GetContext()->userStore.GetSubStore<tb::ui::PartnerStore>();
+	GetContext()->userStore.GetSubStore<tb::ui::ProductStore>();
+	GetContext()->userStore.GetSubStore<tb::ui::TransactionStore>();
 }
 
 void SideMenu::Render()
@@ -67,6 +82,81 @@ void SideMenu::Render()
 				GetContext()->eventDispatcher,
 				tb::ui::BooksView,
 				std::make_unique<tb::ui::BookViewData>(tb::ui::BookViewMode::List, std::nullopt)
+			);
+		}
+
+		const bool hasActiveBook = GetContext()->userStore.GetSubStore<tb::ui::BookStore>().HasActiveBook();
+
+		ImGui::Spacing();
+		ImGui::TextDisabled("%s", Tr("accounts.section.title", "Accounts").c_str());
+		ImGui::Separator();
+
+		ImGui::BeginDisabled(!hasActiveBook);
+		if (ImGui::Selectable(Tr("accounts.menu.list", "Accounts List").c_str()))
+		{
+			TB_CREATE_PUSH_VIEW_EVENT_CMD(
+				GetContext()->eventDispatcher,
+				tb::ui::AccountsView,
+				std::make_unique<tb::ui::AccountViewData>(tb::ui::AccountViewMode::List, std::nullopt)
+			);
+		}
+		ImGui::EndDisabled();
+
+		ImGui::Spacing();
+		ImGui::TextDisabled("%s", Tr("partners.section.title", "Partners").c_str());
+		ImGui::Separator();
+
+		ImGui::BeginDisabled(!hasActiveBook);
+		if (ImGui::Selectable(Tr("partners.menu.list", "Partners List").c_str()))
+		{
+			TB_CREATE_PUSH_VIEW_EVENT_CMD(
+				GetContext()->eventDispatcher,
+				tb::ui::PartnersView,
+				std::make_unique<tb::ui::PartnerViewData>(tb::ui::PartnerViewMode::List, std::nullopt)
+			);
+		}
+		ImGui::EndDisabled();
+
+		ImGui::Spacing();
+		ImGui::TextDisabled("%s", Tr("products.section.title", "Products").c_str());
+		ImGui::Separator();
+
+		ImGui::BeginDisabled(!hasActiveBook);
+		if (ImGui::Selectable(Tr("products.menu.list", "Product List").c_str()))
+		{
+			TB_CREATE_PUSH_VIEW_EVENT_CMD(
+				GetContext()->eventDispatcher,
+				tb::ui::ProductsView,
+				std::make_unique<tb::ui::ProductViewData>(tb::ui::ProductViewMode::List, std::nullopt)
+			);
+		}
+		ImGui::EndDisabled();
+
+		ImGui::Spacing();
+		ImGui::TextDisabled("%s", Tr("transactions.section.title", "Transactions").c_str());
+		ImGui::Separator();
+
+		ImGui::BeginDisabled(!hasActiveBook);
+		if (ImGui::Selectable(Tr("transactions.menu.list", "Transactions List").c_str()))
+		{
+			TB_CREATE_PUSH_VIEW_EVENT_CMD(
+				GetContext()->eventDispatcher,
+				tb::ui::TransactionsView,
+				std::make_unique<tb::ui::TransactionViewData>(tb::ui::TransactionViewMode::List, std::nullopt)
+			);
+		}
+		ImGui::EndDisabled();
+
+		ImGui::Spacing();
+		ImGui::TextDisabled("%s", Tr("settings.section.title", "Settings").c_str());
+		ImGui::Separator();
+
+		if (ImGui::Selectable(Tr("settings.menu.open", "Settings").c_str()))
+		{
+			TB_CREATE_PUSH_VIEW_EVENT_CMD(
+				GetContext()->eventDispatcher,
+				tb::ui::SettingsView,
+				std::make_unique<tb::ui::SettingsViewData>()
 			);
 		}
 	}
