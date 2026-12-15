@@ -1,0 +1,35 @@
+name: Enforce Issue Reference on Development
+
+on:
+  push:
+    branches:
+      - development
+
+jobs:
+  check-commits:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify commits reference an issue
+        run: |
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="origin/main..${AFTER}"
+          else
+            RANGE="${BEFORE}..${AFTER}"
+          fi
+
+          FAILED=0
+          while IFS= read -r line; do
+            if ! echo "$line" | grep -qE '#[0-9]+'; then
+              echo "::error::Commit missing issue reference (#<number>): $line"
+              FAILED=1
+            fi
+          done < <(git log --no-merges --format="%h %s" "$RANGE")
+
+          exit $FAILED
