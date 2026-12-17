@@ -88,6 +88,17 @@ if(UNIX AND NOT APPLE)
 	target_link_libraries(tb-core-lib PUBLIC ${WT_STATIC_DEPS_STATIC_LDFLAGS})
 endif()
 
+#
+# On Windows, /SUBSYSTEM defaults to CONSOLE.
+# For release version, we need to link the application using
+# /SUBSYSTEM:WINDOWS.
+# On "Debug" build, we still leave console for logging.
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+	if(WIN32)
+		set(CMAKE_WIN32_EXECUTABLE ON)
+	endif()
+endif()
+
 # Application executable
 add_executable(
 	tb-app
