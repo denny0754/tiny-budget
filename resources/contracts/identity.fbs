@@ -1,0 +1,12 @@
+namespace tbi;
+
+table Identity
+{
+  guid: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  created_on: ulong;
+  updated_on: ulong;
+}
+

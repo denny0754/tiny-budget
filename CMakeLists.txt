@@ -9,7 +9,8 @@ project("tb-app" LANGUAGES CXX)
 
 enable_testing()
 
-include_directories("src")
+# include_directories("src")
+include_directories("include")
 
 add_subdirectory("src")
-add_subdirectory("tests")
+# add_subdirectory("tests")

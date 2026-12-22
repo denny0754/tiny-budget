@@ -1,0 +1,11 @@
+namespace tbi;
+
+table SignInCommand
+{
+  email: string;
+  password: string;
+  first_name: string;
+  last_name: string;
+}
+
+root_type SignInCommand;

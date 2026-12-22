@@ -1,0 +1,7 @@
+namespace tbi;
+
+table SignUpCommand
+{
+  email: string;
+  password: string;
+}
