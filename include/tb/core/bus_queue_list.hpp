@@ -32,13 +32,23 @@ namespace tb::core::qmcs
 */
 
 static constexpr auto kSysStop = "sys.stop";
+static constexpr auto kSysRestart = "sys.restart";
+static constexpr auto kSysRestartModule = "sys.module.restart";
 
-static constexpr auto kTbmSecUserSignIn = "sec.user.sign_in";
-static constexpr auto kTbmSecUserSignUp = "sec.user.sign_up";
+static constexpr auto kSecUserSignIn = "sec.user.sign_in";
+static constexpr auto kSecUserSignUp = "sec.user.sign_up";
 
 static constexpr auto kDbIdnRead = "db.idn.read";
-static constexpr auto kDbIdnWrite = "db.idn.write";
+static constexpr auto kDbIdnWrite = "db.idn.update";
 static constexpr auto kDbIdnQuery = "db.idn.query";
+static constexpr auto kDbIdnInsert = "db.idn.insert";
+
+//NOTE: Count and Data could be actually grouped under a single
+//		command `db.idn.result`. This though would require the
+//		addition of metadata in the JSON message (e.g.: `resultType` or something)
+//		as well as having the requestor make checks on whether the result is a count or data.
+static constexpr auto kDbIdnResultData = "db.idn.result.data";
+static constexpr auto kDbIdnResultCount = "db.idn.result.count";
 
 }
 

@@ -1,7 +1,11 @@
 #ifndef TB_CORE_MESSAGE_HPP
 #define TB_CORE_MESSAGE_HPP
 
+#include <tb/core/module_id.hpp>
+
 #include <cstdint>
+#include <glaze/glaze.hpp>
+#include <string>
 
 namespace tb::core
 {
@@ -9,14 +13,18 @@ namespace tb::core
 class Message
 {
 public:
-	Message(std::uint8_t* buffer);
+	Message(tb::core::ModuleId module_id, const std::string& buffer);
 
 	Message(const Message& message);
 
-	[[nodiscard]] std::uint8_t* GetBuffer() const;
+	[[nodiscard]] const std::string& GetBuffer() const;
+
+	tb::core::ModuleId GetSourceModuleId() const;
 
 private:
-	std::uint8_t* m_rawBuffer{ nullptr };
+	std::string m_buffer;
+
+	tb::core::ModuleId m_moduleId;
 
 }; // cl Message
 

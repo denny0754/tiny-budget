@@ -5,22 +5,29 @@
 namespace tb::core
 {
 
-Message::Message(std::uint8_t* buffer)
+Message::Message(
+	tb::core::ModuleId module_id,
+	const std::string& buffer
+)
+	: m_buffer(buffer)
+	, m_moduleId(module_id)
 {
-	if (buffer)
-	{
-		std::memcpy(m_rawBuffer, buffer, sizeof(buffer));
-	}
+
 }
 
 Message::Message(const Message& message)
 {
-	std::memcpy(m_rawBuffer, message.m_rawBuffer, sizeof(message.m_rawBuffer));
+	m_buffer = message.m_buffer;
 }
 
-std::uint8_t* Message::GetBuffer() const
+const std::string& Message::GetBuffer() const
 {
-	return m_rawBuffer;
+	return m_buffer;
+}
+
+tb::core::ModuleId Message::GetSourceModuleId() const
+{
+	return m_moduleId;
 }
 
 }

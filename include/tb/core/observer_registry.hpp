@@ -21,7 +21,7 @@ public:
 
 	~ObserverRegistry();
 
-	void RegisterObserver(
+	bool RegisterObserver(
 		const std::string& queue,
 		tb::core::Observer observer
 	);

@@ -1,6 +1,7 @@
 find_package(fmt CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 find_package(duckdb CONFIG REQUIRED)
+find_package(glaze CONFIG REQUIRED)
 
 include("${PROJECT_SOURCE_DIR}/cmake/Platform.cmake")
 include("${PROJECT_SOURCE_DIR}/cmake/Flatbuffers.cmake")

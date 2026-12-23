@@ -15,6 +15,7 @@ IdentityModule::IdentityModule(
 
 void IdentityModule::OnAttach()
 {
+
 }
 
 void IdentityModule::OnDetach()

@@ -1,5 +1,7 @@
 #include <tb/core/observer_registry.hpp>
 
+#include <tb/core/bus_authorization_sequence.hpp>
+
 namespace tb::core
 {
 
@@ -14,12 +16,17 @@ ObserverRegistry::~ObserverRegistry()
 	m_observers.clear();
 }
 
-void ObserverRegistry::RegisterObserver(
+bool ObserverRegistry::RegisterObserver(
 	const std::string& queue,
 	tb::core::Observer observer
 )
 {
-	m_observers[queue].push_back(std::move(observer));
+	if (tb::core::CheckModuleAuthorization(m_moduleId, queue))
+	{
+		m_observers[queue].push_back(std::move(observer));
+		return true;
+	}
+	return false;
 }
 
 const std::vector<tb::core::Observer>& ObserverRegistry::GetQueueObservers(const std::string& queue)

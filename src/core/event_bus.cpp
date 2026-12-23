@@ -1,5 +1,7 @@
 #include <tb/core/event_bus.hpp>
 
+#include <tb/core/bus_authorization_sequence.hpp>
+
 namespace tb::core
 {
 
@@ -28,15 +30,21 @@ std::shared_ptr<tb::core::ObserverRegistry> EventBus::CreateObserverRegistry(tb:
 	}
 }
 
-void EventBus::PutMessage(
-	const std::string& queue_name,
+bool EventBus::PutMessage(
+	const std::string& queue,
 	tb::core::Message message
 )
 {
 	{
 		std::scoped_lock<std::mutex> lock(m_queueMutex);
-		m_waitingQueue.emplace_back(queue_name, message);
+		auto modId = message.GetSourceModuleId();
+		if (tb::core::CheckModuleAuthorization(message.GetSourceModuleId(), queue))
+		{
+			m_waitingQueue.emplace_back(queue, message);
+			return true;
+		}
 	}
+	return false;
 }
 
 void EventBus::Run(std::stop_token stop_token)

@@ -31,7 +31,7 @@ public:
 
 	[[nodiscard]] std::shared_ptr<tb::core::ObserverRegistry> CreateObserverRegistry(tb::core::ModuleId module_id);
 
-	void PutMessage(
+	bool PutMessage(
 		const std::string& queue,
 		tb::core::Message message
 	);
