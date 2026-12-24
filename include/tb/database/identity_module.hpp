@@ -6,6 +6,8 @@
 #include <tb/core/module_id.hpp>
 #include <tb/database/database_context.hpp>
 
+#include <thread>
+
 namespace tb::db
 {
 
@@ -18,10 +20,24 @@ public:
 
 	void OnDetach() override;
 
+protected:
+
+	void OnIdentityRead(const tb::core::Message& message);
+
+	void OnIdentityQuery(const tb::core::Message& message);
+
+	void OnIdentityWrite(const tb::core::Message& message);
+
+	void OnIdentityInsert(const tb::core::Message& message);
+
+	void OnIdentityDelete(const tb::core::Message& message);
+
 private:
 	//NOTE: Should we create a dedicated base class (tb::db::ObjectModule)
 	//		[which would derive tb::core::Module] so that DB specific 
 	tb::db::DatabaseContext m_dbContext;
+
+	std::mutex m_opsWaiter;
 }; // cl IdentityModule
 
 } // ns tb::db

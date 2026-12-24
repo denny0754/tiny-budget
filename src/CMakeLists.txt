@@ -15,7 +15,12 @@ add_library(
 	"core/thread_pool.cpp"
 )
 target_include_directories(tbm-core-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")
-target_compile_features(tbm-core-lib PUBLIC cxx_std_20)
+target_compile_features(tbm-core-lib PUBLIC cxx_std_23)
+if(MSVC)
+  target_compile_options(tbm-core-lib PRIVATE /W4)
+else()
+  target_compile_options(tbm-core-lib PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 target_link_libraries(
 	tbm-core-lib
 	PUBLIC
@@ -28,9 +33,15 @@ add_library(
 	STATIC
 	"database/database_module.cpp"
 	"database/connection_pool.cpp"
+	"database/identity_module.cpp"
 )
 target_include_directories(tbm-db-lib PUBLIC "${PROJECT_SOURCE_DIR}/include")
-target_compile_features(tbm-db-lib PUBLIC cxx_std_20)
+target_compile_features(tbm-db-lib PUBLIC cxx_std_23)
+if(MSVC)
+  target_compile_options(tbm-db-lib PRIVATE /W4)
+else()
+  target_compile_options(tbm-db-lib PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 target_link_libraries(
 	tbm-db-lib
 	PUBLIC

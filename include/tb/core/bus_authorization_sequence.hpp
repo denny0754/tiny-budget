@@ -70,6 +70,7 @@ constexpr bool CheckModuleAuthorization(tb::core::ModuleId source_module, const 
 	{
 		return false;
 	}
+	return false;
 }
 
 } // ns tb::core

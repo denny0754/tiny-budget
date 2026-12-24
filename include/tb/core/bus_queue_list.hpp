@@ -39,9 +39,10 @@ static constexpr auto kSecUserSignIn = "sec.user.sign_in";
 static constexpr auto kSecUserSignUp = "sec.user.sign_up";
 
 static constexpr auto kDbIdnRead = "db.idn.read";
-static constexpr auto kDbIdnWrite = "db.idn.update";
+static constexpr auto kDbIdnWrite = "db.idn.write";
 static constexpr auto kDbIdnQuery = "db.idn.query";
 static constexpr auto kDbIdnInsert = "db.idn.insert";
+static constexpr auto kDbIdnDelete = "db.idn.delete";
 
 //NOTE: Count and Data could be actually grouped under a single
 //		command `db.idn.result`. This though would require the

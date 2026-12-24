@@ -31,11 +31,12 @@ bool ObserverRegistry::RegisterObserver(
 
 const std::vector<tb::core::Observer>& ObserverRegistry::GetQueueObservers(const std::string& queue)
 {
+	static const std::vector<tb::core::Observer> kEmptyObserverList{};
 	if (m_observers.find(queue) != m_observers.end())
 	{
 		return m_observers.at(queue);
 	}
-	return {};
+	return kEmptyObserverList;
 }
 
 bool ObserverRegistry::IsQueueUsed(const std::string& queue)

@@ -37,7 +37,6 @@ bool EventBus::PutMessage(
 {
 	{
 		std::scoped_lock<std::mutex> lock(m_queueMutex);
-		auto modId = message.GetSourceModuleId();
 		if (tb::core::CheckModuleAuthorization(message.GetSourceModuleId(), queue))
 		{
 			m_waitingQueue.emplace_back(queue, message);

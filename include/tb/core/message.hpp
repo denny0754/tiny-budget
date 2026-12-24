@@ -4,7 +4,6 @@
 #include <tb/core/module_id.hpp>
 
 #include <cstdint>
-#include <glaze/glaze.hpp>
 #include <string>
 
 namespace tb::core

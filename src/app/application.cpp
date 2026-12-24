@@ -12,7 +12,7 @@ Application::Application()
 	m_observerReg = m_eventBus.CreateObserverRegistry(tb::core::ModuleId::System);
 
 	m_observerReg->RegisterObserver(
-		tb::core::qmcs::kTbmAppRequestApplicationStop,
+		tb::core::qmcs::kSysStop,
 		std::bind_front(&Application::OnRequestApplicationStop, this)
 	);
 }
