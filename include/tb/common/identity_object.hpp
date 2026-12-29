@@ -9,10 +9,8 @@
 namespace tb::common
 {
 
-struct IdentityObject
+struct IdentityResultData
 {
-	std::optional<tb::common::ObjectMetadata> metadata__ = std::nullopt;
-
 	std::string id;
 
 	std::string first_name;
@@ -22,9 +20,11 @@ struct IdentityObject
 	std::string email;
 
 	std::string password_hash;
-}; // st IdentityObject
+}; // st IdentityResultData
 
-struct IdentityData
+using IdentityResult = tb::common::ObjectResult<tb::common::IdentityResultData>;
+
+struct IdentityRequestData
 {
 	std::optional<std::string> first_name;
 
@@ -33,9 +33,9 @@ struct IdentityData
 	std::optional<std::string> email;
 
 	std::optional<std::string> password_hash;
-}; // st IdentityData
+}; // st IdentityRequestData
 
-struct IdentitySearch
+struct IdentitySearchData
 {
 	std::optional<FilterField<std::string>> first_name;
 
@@ -44,18 +44,18 @@ struct IdentitySearch
 	std::optional<FilterField<std::string>> email;
 
 	tb::common::FilterLogicalOperator op;
-};
+}; // st IdentitySearchData
 
-struct IdentityMessageBuffer
+struct IdentityMessageData
 {
-	std::optional<tb::common::ObjectKeySearch> key;
+	std::optional<tb::common::ObjectKeySearchData> key;
 
-	std::optional<tb::common::IdentityData> data;
+	std::optional<tb::common::IdentitySearchData> search;
 
-	std::optional<tb::common::IdentitySearch> search;
+	std::optional<tb::common::IdentityRequestData> data;
 
 	std::optional<tb::common::ObjectPaginationMetadata> queryMetadata;
-}; // st IdentityMessageBuffer
+}; // st IdentityMessageData
 
 } // ns tb::common
 

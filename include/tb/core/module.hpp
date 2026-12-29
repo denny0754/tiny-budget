@@ -5,6 +5,8 @@
 #include <tb/core/module_context.hpp>
 #include <tb/core/module_id.hpp>
 
+#include <spdlog/spdlog.h>
+
 #include <memory>
 #include <vector>
 
@@ -34,6 +36,8 @@ protected:
 	const std::shared_ptr<tb::core::ObserverRegistry>& GetRegistry();
 
 	void AddSubModule(std::unique_ptr<Module> sub_module);
+
+	[[nodiscard]] const std::shared_ptr<spdlog::logger>& GetLogger() const;
 
 private:
 	tb::core::ModuleContext m_moduleContext;

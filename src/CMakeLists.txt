@@ -2,6 +2,7 @@ find_package(fmt CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
 find_package(duckdb CONFIG REQUIRED)
 find_package(glaze CONFIG REQUIRED)
+find_package(Boost CONFIG REQUIRED)
 
 include("${PROJECT_SOURCE_DIR}/cmake/Platform.cmake")
 include("${PROJECT_SOURCE_DIR}/cmake/Flatbuffers.cmake")
@@ -48,6 +49,7 @@ target_link_libraries(
 	fmt::fmt
 	spdlog::spdlog
 	duckdb
+	Boost::headers
 )
 tb_configure_flatbuffers(tbm-db-lib)
 

@@ -1,7 +1,10 @@
 #ifndef TB_COMMON_OBJECT_HPP
 #define TB_COMMON_OBJECT_HPP
 
+#include <tb/common/object_error.hpp>
+
 #include <chrono>
+#include <optional>
 #include <string>
 #include <variant>
 #include <vector>
@@ -20,9 +23,19 @@ struct ObjectMetadata
 	std::chrono::system_clock::time_point updated_on;
 }; // st ObjectMetadata
 
-struct ObjectKeySearch
+template<class ObjectType>
+struct ObjectResult
 {
-	std::string id;
+	std::optional<tb::common::ObjectMetadata> metadata = std::nullopt;
+
+	ObjectType data;
+
+	ObjectErrorData error;
+}; // st ObjectResult
+
+struct ObjectKeySearchData
+{
+	std::string id{};
 }; // ns ObjectKeySearch
 
 enum class FilterMode
@@ -71,14 +84,14 @@ struct ObjectPaginationMetadata
 }; // st ObjectPaginationMetadata
 
 template<class ObjectType>
-static std::string ToJson(ObjectType obj, std::string& buffer)
+static bool ConvertToJson(ObjectType obj, std::string& buffer)
 {
 	auto ec = glz::write_json(obj, buffer);
 	return !ec;
 }
 
 template<class ObjectType>
-static bool FromJson(ObjectType& obj, const std::string& buffer)
+static bool ConvertFromJson(ObjectType& obj, const std::string& buffer)
 {
 	auto ec = glz::read_json(obj, buffer);
 	return !ec;

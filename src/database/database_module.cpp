@@ -19,6 +19,10 @@ void DatabaseModule::OnAttach()
 	if (duckdb_create_config(&config) == DuckDBError)
 	{
 		// Handle error
+		GetLogger()->critical("An error occured while initializing Database Module's DuckDB backend.");
+		GetLogger()->critical("DuckDB Backend Error: Error creating DuckDB configuration.");
+		duckdb_destroy_config(&config);
+		return;
 	}
 
 	std::string maxThreads = std::to_string(std::thread::hardware_concurrency());
@@ -28,9 +32,17 @@ void DatabaseModule::OnAttach()
 	duckdb_set_config(config, "max_memory", "8GB");
 	duckdb_set_config(config, "default_order", "DESC");
 
-	if (duckdb_open_ext(nullptr, m_dbConnection.get(), config, nullptr) == DuckDBError)
+	char** dbOpenError;
+	//TODO: File path should be read from a config file or be specified in a constant.
+	if (duckdb_open_ext("./data/user.duckdb", m_dbConnection.get(), config, dbOpenError) == DuckDBError)
 	{
-		// Handle error
+		GetLogger()->critical("An error occured while opening database `./data/user.duckdb`.");
+		if (dbOpenError)
+		{
+			GetLogger()->critical("DuckDB Backend Error: ", *dbOpenError);
+		}
+		duckdb_free(dbOpenError);
+		return;
 	}
 
 	duckdb_destroy_config(&config);
@@ -49,7 +61,6 @@ void DatabaseModule::OnAttach()
 void DatabaseModule::OnDetach()
 {
 	duckdb_close(m_dbConnection.get());
-	//duckdb_close(&db);
 }
 
 } // ns tb::db
